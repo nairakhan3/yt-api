@@ -151,3 +151,27 @@ _Built a frontend that works with this API? Feel free to open a PR and add it to
 ## License
 
 - [x] [The Unlicense](LICENSE)
+
+## Deploying on Railway
+
+This repository includes a `railway.toml` with a Nixpacks build, a FastAPI
+start command that binds to Railway's injected `PORT`, an HTTP health check
+at `/api/health`, and an automatic restart policy.
+
+1. In Railway, create a new project and deploy this GitHub repository.
+2. Keep the repository's `.python-version` and `uv.lock` files so Railway
+   installs the pinned Python runtime and locked dependencies.
+3. Set `YDA_CONFIG_FILE_PATH=production.yml` if you want to use the
+   production configuration instead of the default `config.yml`.
+4. Add any YouTube cookies file and PO token through a secure Railway
+   configuration or mounted volume. Set `cookiefile` in the selected YAML
+   configuration to the file's absolute path; set `po_token` and
+   `visitorData` together as described in the configuration comments.
+5. After deployment, verify `https://YOUR-DOMAIN/api/health` and open
+   `https://YOUR-DOMAIN/api/docs`.
+
+**Important:** Railway's container filesystem is ephemeral unless a Volume is
+attached. Downloaded media, SQLite cache data, and cookie files should not be
+assumed to survive a redeploy. Attach a Volume and configure paths if persistent
+storage is required. Keep cookies, PO tokens, and proxy credentials out of Git
+and logs.
