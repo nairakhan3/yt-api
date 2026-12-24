@@ -2,6 +2,7 @@
 
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from a2wsgi import WSGIMiddleware
 from fastapi import FastAPI, Request, Response
@@ -30,7 +31,6 @@ from app.v1 import v1_router  # noqa: E402
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # startup
-    # create_temp_dirs()
     event_create_tables()
     event_delete_expired_extracted_info()
 
@@ -73,27 +73,25 @@ def get_app_config() -> ConfigModel:
 
 @app.get("/api/health", include_in_schema=False)
 def test_live():
-    """Check API's live status"""
+    """Check the app's live status"""
     return {}
 
 
-if (
-    loaded_config.frontend_dir
-    and not loaded_config.serve_frontend_from_static_server
-):
-    # Lets's serve the frontend from /
-    logger.info(f"Serving frontend. Frontend dir: {loaded_config.frontend_dir}")
+frontend_directory = (
+    Path(loaded_config.frontend_dir)
+    if loaded_config.frontend_dir
+    else Path(__file__).resolve().parent.parent / "portal"
+)
+
+if frontend_directory.is_dir() and (frontend_directory / "index.html").is_file():
+    logger.info(f"Serving frontend from {frontend_directory}")
     app.mount(
         "/",
-        StaticFiles(
-            directory=loaded_config.frontend_dir, check_dir=True, html=True
-        ),
-        name="frontend",
+        StaticFiles(directory=str(frontend_directory), html=True),
+        name="portal",
     )
-
 else:
-    # Redirect / to docs
-    logger.info("Not serving frontend. Redirecting / to /api/docs")
+    logger.info("Customer portal not found. Redirecting / to API docs")
 
     @app.get("/", include_in_schema=False)
     async def home():
@@ -102,27 +100,21 @@ else:
 
 @app.middleware("http")
 async def add_process_time_header(request: Request, call_next):
-    start_time = time.time()
+    start = time.time()
     response: Response = await call_next(request)
-    process_time = time.time() - start_time
-    response.headers["X-Process-Time"] = str(process_time)
+    response.headers["X-Process-Time"] = str(time.time() - start)
     return response
 
 
 @app.middleware("http")
 async def add_cache_header(request: Request, call_next):
-    """Browsers to cache the response for 30 minutes"""
+    """Set cache headers for successful responses."""
     response: Response = await call_next(request)
     if response.status_code == 200:
-        """
-        if request.url.path.startswith("/api/v1"):
-            response.headers["Cache-Control"] = "public, max-age=1800"
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
         else:
-            # static contents
-            response.headers["Cache-Control"] = "public, max-age=86400"
-        """
-        response.headers["Cache-Control"] = "public, max-age=86400"
-
+            response.headers["Cache-Control"] = "public, max-age=300"
     return response
 
 
