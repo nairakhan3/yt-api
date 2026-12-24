@@ -3,7 +3,7 @@ name = "youtube-downloader-api"
 version = "0.2.0"
 description = "Search and download YouTube videos in mp4, webm, m4a and mp3 formats."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = [
     "a2wsgi==1.10.7",
     "email-validator==2.2.0",
