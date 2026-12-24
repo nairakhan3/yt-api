@@ -103,6 +103,8 @@ class ConfigModel(BaseModel):
 
         params = {
             "cookiefile": self.cookiefile,
+            # Fetch the EJS challenge solver matching the installed yt-dlp version.
+            "remote_components": ["ejs:github"],
             # http_chunk_size=self.http_chunk_size, # activating this makes
             # download speed so slow. Consider giving it a fix.
             "updatetime": self.updatetime,
