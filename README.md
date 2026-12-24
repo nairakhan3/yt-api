@@ -16,7 +16,7 @@ A REST API that provides endpoints for searching, extracting metadata, and downl
 
 Before getting started, ensure the following are installed on your system:
 
-- [Python 3.10 or higher](https://python.org) - the runtime environment
+- [Python 3.14 or higher](https://python.org) - the runtime environment
 - [Git](https://git-scm.com/) - for cloning the repository
 
 ## Installation Guide
