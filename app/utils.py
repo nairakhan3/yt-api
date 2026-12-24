@@ -82,6 +82,7 @@ def router_exception_handler(func: t.Callable):
                 status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)
             )
         except DownloadError as e:
+            logger.exception("yt-dlp download failed")
             msg = re.findall(compiled_ytdlp_download_error_msg_pattern, e.msg)
             if msg:
                 detail = msg[0]
