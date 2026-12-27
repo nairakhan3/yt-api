@@ -58,6 +58,8 @@ if os.getenv("DATABASE_URL"):
     config_values["database_engine"] = os.environ["DATABASE_URL"]
 if os.getenv("YDA_WORKING_DIRECTORY"):
     config_values["working_directory"] = os.environ["YDA_WORKING_DIRECTORY"]
+if os.getenv("FFMPEG_LOCATION"):
+    config_values["ffmpeg_location"] = os.environ["FFMPEG_LOCATION"]
 
 loaded_config = ConfigModel(**config_values)
 """Loaded from configuration file and environment secrets."""
