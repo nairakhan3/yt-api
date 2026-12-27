@@ -152,6 +152,46 @@ _Built a frontend that works with this API? Feel free to open a PR and add it to
 
 - [x] [The Unlicense](LICENSE)
 
+## Deploying on a VisiHost / Pterodactyl Python server
+
+Use a Python 3.13 server and keep the project files in the server's application
+directory. In the server startup command, install the project dependencies and
+start FastAPI on the port allocated by Pterodactyl:
+
+```sh
+python -m pip install --user uv
+~/.local/bin/uv sync --no-dev
+~/.local/bin/uv run fastapi run app --host 0.0.0.0 --port ${SERVER_PORT:-8000}
+```
+
+If the panel already provides `uv`, the first command can be omitted. Make
+sure the server's Python 3.13 interpreter is the one used by `pip` and `uv`.
+
+Required system tools:
+- **FFmpeg + ffprobe**: required for MP3 conversion and merging separate audio
+  and video streams. They must be available on the server's `PATH`, or set
+  `FFMPEG_LOCATION` to the FFmpeg executable/directory accepted by yt-dlp.
+- **Deno**: recommended for YouTube's JavaScript challenge support. Make sure
+  the `deno` executable is available on `PATH`.
+
+Optional host environment variables (set them in the panel's Variables section;
+never commit their values to Git):
+- `YOUTUBE_COOKIE_FILE`: absolute path to an uploaded Netscape-format cookies file.
+- `YOUTUBE_COOKIES_B64`: Base64-encoded cookies file; takes precedence over
+  `YOUTUBE_COOKIE_FILE`.
+- `YOUTUBE_PO_TOKEN` and `YOUTUBE_VISITOR_DATA`: YouTube PO-token values.
+- `DATABASE_URL`: SQLAlchemy database URL. For SQLite, use an absolute path
+  such as `sqlite:////home/container/storage/db.sqlite3`.
+- `YDA_WORKING_DIRECTORY`: writable directory for downloads and temporary files.
+- `YDA_CONFIG_FILE_PATH`: optional path to an alternate YAML configuration file.
+- `FFMPEG_LOCATION`: optional path to the FFmpeg executable or its directory.
+
+Create the configured working directory before starting the application and
+ensure it is writable. Attach persistent storage if downloaded files or SQLite
+data must survive container restarts. Verify the service at
+`/api/health` and open `/api/docs` after startup.
+
+
 ## Deploying on Railway
 
 This repository includes a `railway.toml` with a Nixpacks build, a FastAPI

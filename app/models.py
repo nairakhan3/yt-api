@@ -88,6 +88,7 @@ class ConfigModel(BaseModel):
 
     js_runtime: str | None = None
     js_runtime_name: str | None = "deno"
+    ffmpeg_location: str | None = None
 
     clear_downloaded_contents: bool = True
 
@@ -103,6 +104,7 @@ class ConfigModel(BaseModel):
 
         params = {
             "cookiefile": self.cookiefile,
+            "ffmpeg_location": self.ffmpeg_location,
             # Fetch the EJS challenge solver matching the installed yt-dlp version.
             "remote_components": ["ejs:github"],
             # http_chunk_size=self.http_chunk_size, # activating this makes
