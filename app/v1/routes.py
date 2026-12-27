@@ -39,7 +39,7 @@ router = APIRouter(prefix="/v1")
 yt_params = loaded_config.ytdlp_params
 
 yt_params.update({
-    "paths": {"home": DOWNLOAD_DIR.as_posix(), "temp": TEMP_DIR.name}
+    "paths": {"home": DOWNLOAD_DIR.as_posix(), "temp": TEMP_DIR.as_posix()}
 })
 
 yt = YoutubeDLBonus(params=yt_params)
