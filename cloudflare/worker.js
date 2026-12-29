@@ -92,6 +92,9 @@ export default {
         redirect: "manual"
       });
       const upstreamResponse = await fetch(upstreamRequest);
+      // Preserve the upstream WebSocket object for upgrade responses.
+      if (upstreamResponse.webSocket) return upstreamResponse;
+
       const responseHeaders = new Headers(upstreamResponse.headers);
       for (const [key, value] of Object.entries(corsHeaders)) {
         responseHeaders.set(key, value);
