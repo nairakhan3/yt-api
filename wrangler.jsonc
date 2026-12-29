@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "smart-music-api",
+  "main": "./cloudflare/worker.js",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  }
+}
