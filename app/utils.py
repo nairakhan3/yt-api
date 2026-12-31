@@ -110,7 +110,11 @@ def get_absolute_link_to_static_file(filename: str, request: Request | WebSocket
     """Get an absolute URL to a static file."""
     if loaded_config.static_server_url:
         return f"{str(loaded_config.static_server_url).rstrip('/')}/{quote(filename)}"
-    return f"{request.url.scheme}://{request.url.netloc}/static/file/{quote(filename)}"
+    # Railway terminates TLS at its edge and forwards the original scheme.
+    # Use that trusted proxy header so generated public links stay HTTPS.
+    forwarded_proto = request.headers.get("x-forwarded-proto", "").split(",")[0].strip().lower()
+    scheme = "https" if forwarded_proto == "https" else request.url.scheme
+    return f"{scheme}://{request.url.netloc}/static/file/{quote(filename)}"
 
 
 def silence_websocket_exceptions(func):
