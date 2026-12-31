@@ -73,8 +73,12 @@ def get_app_config() -> ConfigModel:
 
 @app.get("/api/health", include_in_schema=False)
 def test_live():
-    """Check the app's live status"""
-    return {}
+    """Return a readable health status for uptime checks."""
+    return {
+        "status": "ok",
+        "service": "yt-api",
+        "message": "YouTube Downloader API is running",
+    }
 
 
 frontend_directory = (
