@@ -43,6 +43,17 @@ yt_params.update({
     "paths": {"home": DOWNLOAD_DIR.as_posix(), "temp": TEMP_DIR.as_posix()}
 })
 
+# YouTube Mix/RD playlists can trigger a false authentication check in yt-dlp.
+# Skip only that check; genuinely private playlists still require valid access.
+extractor_args = yt_params.setdefault("extractor_args", {})
+youtubetab_args = extractor_args.setdefault("youtubetab", {})
+skip_args = youtubetab_args.setdefault("skip", [])
+if isinstance(skip_args, str):
+    skip_args = [skip_args]
+if "authcheck" not in skip_args:
+    skip_args.append("authcheck")
+youtubetab_args["skip"] = skip_args
+
 yt = YoutubeDLBonus(params=yt_params)
 
 downloader = Downloader(
