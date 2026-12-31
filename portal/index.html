@@ -16,9 +16,9 @@ section{padding:38px 0}.section-head{display:flex;justify-content:space-between;
 </style>
 </head>
 <body>
-<header class="wrap nav"><div class="brand">SMART <span>BOY</span> API</div><nav><a href="#plans">Plans</a><a href="/api/docs">API Docs</a><a href="#contact">Support</a></nav></header>
+<header class="wrap nav"><div class="brand">SMART <span>BOY</span> API</div><nav><a href="/login.html">Login / Sign up</a><a href="#plans">Plans</a><a href="/api/docs">API Docs</a><a href="#contact">Support</a></nav></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">DEVELOPER API • INDIA</div><h1>Your media workflow.<br><span style="color:var(--accent)">One simple API.</span></h1><p>Search YouTube videos, retrieve metadata and request media downloads through a single developer-focused API.</p><div class="actions"><a class="btn" href="/api/docs">Explore API Docs</a><a class="btn secondary" href="#plans">View plans</a></div></section>
+<section class="hero"><div class="eyebrow">DEVELOPER API • INDIA</div><h1>Your media workflow.<br><span style="color:var(--accent)">One simple API.</span></h1><p>Search YouTube videos, retrieve metadata and request media downloads through a single developer-focused API.</p><div class="actions"><a class="btn" href="/login.html">User Login</a><a class="btn secondary" href="/api/docs">Explore API Docs</a><a class="btn secondary" href="#plans">View plans</a></div></section>
 <section id="plans"><div class="section-head"><div><div class="eyebrow">ONE-TIME SONG PACK</div><h2>Simple credit pack</h2></div><div class="muted">FREE • no payment required</div></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><article class="card"><div class="tag">MINI PACK</div><h3>3,000 Song Downloads</h3><div class="price">FREE <small>/ one-time</small></div><p>3,000 free song-download credits for users. No payment required.</p></article></div><p class="muted" style="font-size:13px;margin-top:12px">Free-pack limits, fair-use rules and credit activation details will be published before customer access is enabled.</p><div class="section-head" style="margin-top:34px"><div><div class="eyebrow">OPTIONAL MONTHLY PLANS</div><h2>Choose your plan</h2></div><div class="muted">INR • billed monthly</div></div>
 <div class="grid">
 <article class="card"><div class="tag">GET STARTED</div><h3>Starter</h3><div class="price">₹99 <small>/ month</small></div><p>For testing and small personal projects.</p></article>
@@ -29,10 +29,10 @@ section{padding:38px 0}.section-head{display:flex;justify-content:space-between;
 <p class="muted" style="font-size:13px;margin-top:14px">Launch prices are proposed. Exact request limits, fair-use rules and plan availability will be shown before checkout. Payments are not enabled yet.</p></section>
 <section><div class="section-head"><div><div class="eyebrow">BUILT FOR DEVELOPERS</div><h2>One place to manage your API</h2></div></div><div class="features">
 <div class="feature"><b>Personal API keys</b><p>Each customer will receive a separate key with secure storage and revocation controls.</p></div>
-<div class="feature"><b>Account sign-in</b><p>Google sign-in and mobile number verification are planned for customer accounts.</p></div>
+<div class="feature"><b>Account sign-in</b><p>Google, GitHub and mobile number OTP sign-in are available after provider setup.</p></div>
 <div class="feature"><b>Subscription dashboard</b><p>View plan status, usage, payment history and renewal details from one dashboard.</p></div>
 </div></section>
-<section id="contact"><div class="notice"><b>Customer portal setup in progress.</b><br>Account creation, OTP delivery, API key issuance and Razorpay checkout will be activated after their provider credentials and production database are configured. Do not send API secrets or payment credentials in chat.</div></section>
+<section id="contact"><div class="notice"><b>Customer sign-in setup.</b><br>Google, GitHub and phone OTP login use Firebase Authentication. Provider credentials and a persistent production database must be configured before customer sign-in can go live. Do not send API secrets or payment credentials in chat.</div></section>
 </main>
 <footer class="wrap footer"><div>© <span id="year"></span> SMART BOY API</div><div><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a><a href="/api/docs">API Docs</a></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
