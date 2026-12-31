@@ -1,6 +1,7 @@
 import asyncio
 import json
 import typing as t
+from urllib.parse import parse_qs, urlparse
 from functools import lru_cache
 from os import path
 from pathlib import Path
@@ -195,6 +196,48 @@ def process_video_for_download(
     - Accomplish the same using websocket endpoint at `/api/v1/download/ws`
     """
     payload.x_lang = x_lang or payload.x_lang
+
+    # YouTube playlist and Mix URLs contain a list= parameter. Process each
+    # available video separately so one failed item does not stop the batch.
+    parsed_url = urlparse(payload.url)
+    playlist_id = parse_qs(parsed_url.query).get("list", [None])[0]
+    if playlist_id:
+        playlist_info = yt.extract_info(payload.url, download=False)
+        entries = [entry for entry in (playlist_info or {}).get("entries", []) if entry and entry.get("id")]
+        if not entries:
+            raise HTTPException(status_code=404, detail="No playable videos found in this playlist")
+
+        files = []
+        for entry in entries:
+            video_url = entry.get("webpage_url") or f"https://www.youtube.com/watch?v={entry['id']}"
+            item_payload = payload.model_copy(update={"url": video_url})
+            try:
+                result = real_download_process(request, item_payload)
+                files.append({
+                    "id": entry["id"],
+                    "title": entry.get("title") or result.filename,
+                    "is_success": True,
+                    "filename": result.filename,
+                    "filesize": result.filesize,
+                    "link": result.link,
+                })
+            except Exception as exc:
+                files.append({
+                    "id": entry["id"],
+                    "title": entry.get("title") or entry["id"],
+                    "is_success": False,
+                    "error": str(getattr(exc, "detail", exc)),
+                })
+
+        successful = [item for item in files if item["is_success"]]
+        return models.MediaDownloadResponse(
+            is_success=bool(successful),
+            filename=f"YouTube playlist ({len(successful)} of {len(files)} downloaded)",
+            filesize=f"{len(successful)}/{len(files)} files",
+            link=successful[0]["link"] if successful else None,
+            files=files,
+        )
+
     return real_download_process(request, payload)
 
 
