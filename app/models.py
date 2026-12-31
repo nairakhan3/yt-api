@@ -138,7 +138,7 @@ class ConfigModel(BaseModel):
             }
         elif self.js_runtime_name:
             # Use the named runtime from PATH when no explicit binary path is set.
-            params["js_runtimes"] = [self.js_runtime_name]
+            params["js_runtimes"] = {self.js_runtime_name: {}}
 
         if self.proxy:
             # Passing proxy with null value makes download to fail
