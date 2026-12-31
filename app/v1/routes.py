@@ -1,6 +1,7 @@
 import asyncio
 import json
 import typing as t
+import uuid
 from urllib.parse import parse_qs, urlparse
 from functools import lru_cache
 from os import path
@@ -8,6 +9,7 @@ from pathlib import Path
 
 from fastapi import (
     APIRouter,
+    BackgroundTasks,
     Header,
     HTTPException,
     Query,
@@ -191,6 +193,55 @@ def get_video_metadata(
             tags=extracted_info.tags or [],
         ),
     )
+
+
+# Lightweight asynchronous job tracking. This is intentionally process-local:
+# jobs are suitable for a single Railway replica and are cleared on restart.
+_download_jobs: dict[str, dict] = {}
+
+
+def _run_download_job(task_id: str, request: Request, payload: models.MediaDownloadProcessPayload, x_lang: str | None):
+    _download_jobs[task_id]["status"] = "processing"
+    try:
+        result = process_video_for_download(request, payload, x_lang)
+        _download_jobs[task_id].update({
+            "status": "completed",
+            "result": result.model_dump(),
+        })
+    except Exception as exc:
+        logger.exception("Background download job %s failed", task_id)
+        _download_jobs[task_id].update({
+            "status": "failed",
+            "error": str(getattr(exc, "detail", exc)),
+        })
+
+
+@router.post("/download/async", name="Queue download")
+def queue_video_download(
+    request: Request,
+    background_tasks: BackgroundTasks,
+    payload: models.MediaDownloadProcessPayload,
+    x_lang: t.Annotated[str, Header(description="Two-letter ISO language code.")] = None,
+):
+    """Queue a download and return immediately; poll the status URL for its result."""
+    payload.x_lang = x_lang or payload.x_lang
+    task_id = uuid.uuid4().hex
+    _download_jobs[task_id] = {"task_id": task_id, "status": "queued", "result": None}
+    background_tasks.add_task(_run_download_job, task_id, request, payload, x_lang)
+    return {
+        "task_id": task_id,
+        "status": "queued",
+        "status_url": f"/api/v1/download/status/{task_id}",
+    }
+
+
+@router.get("/download/status/{task_id}", name="Download job status")
+def get_download_job_status(task_id: str):
+    """Return queued/processing/completed/failed state for an async download."""
+    job = _download_jobs.get(task_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Download job not found or expired")
+    return job
 
 
 @router.post("/download", name="Process download")
