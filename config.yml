@@ -159,6 +159,7 @@ geo_bypass : false
 
 # Check https://github.com/yt-dlp/yt-dlp/issues/15012 for more details 
 # js_runtime_name : deno
+js_runtime_name : node
 
 
 # POST-DOWNLOAD OPTIONS
