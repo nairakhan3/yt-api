@@ -28,7 +28,6 @@ class VideoInfo(SQLModel, table=True):
 
     @property
     def is_valid(self) -> bool:
-        """Checks if the current info is still relevant"""
         return (utc_now() - self.updated_on) <= video_info_cache_period
 
     @property
@@ -36,12 +35,21 @@ class VideoInfo(SQLModel, table=True):
         return ExtractedInfo(**loads(self.info))
 
 
+class CustomerAccount(SQLModel, table=True):
+    """A customer identity created after Firebase verifies their sign-in."""
+    uid: str = Field(primary_key=True, max_length=128)
+    email: str | None = Field(default=None, index=True, max_length=320)
+    display_name: str | None = Field(default=None, max_length=160)
+    provider: str = Field(default="unknown", max_length=32)
+    credits_remaining: int = Field(default=3000, ge=0)
+    created_at: datetime = Field(default_factory=utc_now)
+    updated_at: datetime = Field(default_factory=utc_now)
+
+
 def create_tables():
-    """Create database tables"""
     SQLModel.metadata.create_all(bind=engine)
 
 
 def get_session():
-    """Database session"""
     with Session(engine) as session:
         yield session
