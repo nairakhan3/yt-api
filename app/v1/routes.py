@@ -37,8 +37,11 @@ from app.v1.utils import get_extracted_info
 
 router = APIRouter(prefix="/v1")
 
-yt_params = loaded_config.ytdlp_params
+yt_params = loaded_config.ytdlp_params.copy()
 
+# Metadata extraction must not inherit a single fixed format selector (for
+# example 720p). Playlist entries often have different available formats.
+yt_params.pop("format", None)
 yt_params.update({
     "paths": {"home": DOWNLOAD_DIR.as_posix(), "temp": TEMP_DIR.as_posix()}
 })
@@ -211,7 +214,22 @@ def process_video_for_download(
     # YouTube playlist and Mix URLs contain a list= parameter. Process each
     # available video separately so one failed item does not stop the batch.
     parsed_url = urlparse(payload.url)
-    playlist_id = parse_qs(parsed_url.query).get("list", [None])[0]
+    query_params = parse_qs(parsed_url.query)
+    playlist_id = query_params.get("list", [None])[0]
+
+    # A YouTube Mix (RD...) is anchored to a seed video. The bare
+    # /playlist?list=RD... form can return an empty tab; reconstruct the
+    # canonical watch URL from the seed encoded after the RD prefix.
+    if playlist_id and playlist_id.startswith("RD") and not query_params.get("v"):
+        seed_video_id = playlist_id[2:]
+        if seed_video_id:
+            payload.url = (
+                f"https://www.youtube.com/watch?v={seed_video_id}"
+                f"&list={playlist_id}"
+            )
+            parsed_url = urlparse(payload.url)
+            query_params = parse_qs(parsed_url.query)
+
     if playlist_id:
         # Use a dedicated flat extractor for the playlist. The regular downloader
         # format selector must not be applied while enumerating playlist entries:
