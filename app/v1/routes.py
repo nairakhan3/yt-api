@@ -252,6 +252,8 @@ def process_video_for_download(
             "skip_download": True,
             "noplaylist": False,
             "quiet": True,
+            "socket_timeout": 20,
+            "retries": 1,
         })
         playlist_yt = YoutubeDLBonus(params=playlist_params)
         entries = []
@@ -327,7 +329,7 @@ def process_video_for_download(
             )
 
         # Bound work per request to protect the API from extremely large playlists.
-        max_items = max(1, loaded_config.search_limit)
+        max_items = min(max(1, loaded_config.search_limit), 3)
         entries = entries[:max_items]
         files = []
         for entry in entries:
