@@ -181,6 +181,10 @@ class MediaDownloadResponse(BaseModel):
     link: str | None = Field(
         description="Link pointing to downloadable media file or video id"
     )
+    files: list[dict] | None = Field(
+        default=None,
+        description="Per-video download results when the request URL is a playlist",
+    )
 
     model_config = {
         "json_schema_extra": {
