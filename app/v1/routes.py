@@ -222,13 +222,23 @@ def process_video_for_download(
     # canonical watch URL from the seed encoded after the RD prefix.
     if playlist_id and playlist_id.startswith("RD") and not query_params.get("v"):
         seed_video_id = playlist_id[2:]
-        if seed_video_id:
-            payload.url = (
-                f"https://www.youtube.com/watch?v={seed_video_id}"
-                f"&list={playlist_id}"
+        # A YouTube video ID is exactly 11 characters. Do not turn a
+        # malformed/incomplete Mix list ID into a fake watch URL.
+        if len(seed_video_id) != 11:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=(
+                    "This Mix URL does not contain a valid seed video ID. "
+                    "Open a song from the Mix and send its full YouTube "
+                    "watch URL (watch?v=VIDEO_ID&list=RD...)."
+                ),
             )
-            parsed_url = urlparse(payload.url)
-            query_params = parse_qs(parsed_url.query)
+        payload.url = (
+            f"https://www.youtube.com/watch?v={seed_video_id}"
+            f"&list={playlist_id}"
+        )
+        parsed_url = urlparse(payload.url)
+        query_params = parse_qs(parsed_url.query)
 
     if playlist_id:
         # Use a dedicated flat extractor for the playlist. The regular downloader
