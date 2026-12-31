@@ -213,19 +213,73 @@ def process_video_for_download(
     parsed_url = urlparse(payload.url)
     playlist_id = parse_qs(parsed_url.query).get("list", [None])[0]
     if playlist_id:
-        playlist_info = yt.extract_info(payload.url, download=False)
-        entries = [entry for entry in (playlist_info or {}).get("entries", []) if entry and entry.get("id")]
-        if not entries:
-            raise HTTPException(status_code=404, detail="No playable videos found in this playlist")
+        # Use a dedicated flat extractor for the playlist. The regular downloader
+        # format selector must not be applied while enumerating playlist entries:
+        # a single unavailable 720p format otherwise aborts the whole playlist.
+        playlist_params = dict(yt_params)
+        playlist_params.pop("format", None)
+        playlist_params.update({
+            "extract_flat": "in_playlist",
+            "ignoreerrors": True,
+            "skip_download": True,
+            "noplaylist": False,
+            "quiet": True,
+        })
+        playlist_yt = YoutubeDLBonus(params=playlist_params)
+        try:
+            playlist_info = playlist_yt.extract_info(payload.url, download=False)
+        except Exception as exc:
+            logger.exception("Playlist extraction failed")
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Unable to read this YouTube playlist. Check the URL and try again.",
+            ) from exc
 
+        entries = [
+            entry for entry in (playlist_info or {}).get("entries", [])
+            if entry and entry.get("id")
+        ]
+        if not entries:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="No playable videos found in this playlist",
+            )
+
+        # Bound work per request to protect the API from extremely large playlists.
+        max_items = max(1, loaded_config.search_limit)
+        entries = entries[:max_items]
         files = []
         for entry in entries:
-            video_url = entry.get("webpage_url") or f"https://www.youtube.com/watch?v={entry['id']}"
+            video_id = entry["id"]
+            video_url = entry.get("url") or entry.get("webpage_url")
+            if not video_url or not str(video_url).startswith(("http://", "https://")):
+                video_url = f"https://www.youtube.com/watch?v={video_id}"
             item_payload = payload.model_copy(update={"url": video_url})
+
             try:
+                # Fall back per item when the requested quality is unavailable.
+                # This keeps one low-resolution video from failing the whole batch.
+                item_info = get_extracted_info(yt=yt, url=video_url)
+                available = yt.get_video_qualities_with_extension(
+                    item_info,
+                    ext=loaded_config.default_extension,
+                    audio_ext=(
+                        loaded_config.default_audio_format
+                        if payload.quality in audioQualities
+                        else "webm"
+                    ),
+                )
+                if payload.quality not in available:
+                    fallback_quality = (
+                        "bestaudio" if payload.quality in audioQualities else "best"
+                    )
+                    item_payload = item_payload.model_copy(
+                        update={"quality": fallback_quality}
+                    )
+
                 result = real_download_process(request, item_payload)
                 files.append({
-                    "id": entry["id"],
+                    "id": video_id,
                     "title": entry.get("title") or result.filename,
                     "is_success": True,
                     "filename": result.filename,
@@ -234,8 +288,8 @@ def process_video_for_download(
                 })
             except Exception as exc:
                 files.append({
-                    "id": entry["id"],
-                    "title": entry.get("title") or entry["id"],
+                    "id": video_id,
+                    "title": entry.get("title") or video_id,
                     "is_success": False,
                     "error": str(getattr(exc, "detail", exc)),
                 })
