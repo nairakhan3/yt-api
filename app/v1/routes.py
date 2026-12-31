@@ -360,7 +360,25 @@ def process_video_for_download(
                         update={"quality": fallback_quality}
                     )
 
-                result = real_download_process(request, item_payload)
+                try:
+                    result = real_download_process(request, item_payload)
+                except Exception as first_exc:
+                    # A format can appear in metadata but still fail during
+                    # transfer/merge (YouTube throttling or unavailable stream).
+                    # Retry this item once with yt-dlp's best compatible format
+                    # so a single brittle 720p selection does not lose the item.
+                    if item_payload.quality in ("best", "bestaudio", "bestvideo"):
+                        raise
+                    logger.warning(
+                        "Requested quality %s failed for %s; retrying with best: %s",
+                        item_payload.quality,
+                        video_id,
+                        first_exc,
+                    )
+                    fallback_payload = item_payload.model_copy(
+                        update={"quality": "best", "bitrate": None}
+                    )
+                    result = real_download_process(request, fallback_payload)
                 files.append({
                     "id": video_id,
                     "title": entry.get("title") or result.filename,
