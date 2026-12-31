@@ -254,19 +254,72 @@ def process_video_for_download(
             "quiet": True,
         })
         playlist_yt = YoutubeDLBonus(params=playlist_params)
-        try:
-            playlist_info = playlist_yt.extract_info(payload.url, download=False)
-        except Exception as exc:
-            logger.exception("Playlist extraction failed")
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Unable to read this YouTube playlist. Check the URL and try again.",
-            ) from exc
+        entries = []
+        extraction_error = None
 
-        entries = [
-            entry for entry in (playlist_info or {}).get("entries", [])
-            if entry and entry.get("id")
-        ]
+        # YouTube Mixes are dynamic recommendation queues, not ordinary
+        # playlist tabs. Ask InnerTube's /next endpoint for the queue using
+        # both the seed video and RD playlist ID.
+        if playlist_id.startswith("RD") and query_params.get("v"):
+            seed_video_id = query_params["v"][0]
+            try:
+                mix_data = innertube_client.next(
+                    video_id=seed_video_id,
+                    playlist_id=playlist_id,
+                )
+
+                def collect_mix_items(node):
+                    found = []
+                    if isinstance(node, dict):
+                        for renderer_key in (
+                            "playlistPanelVideoRenderer",
+                            "playlistVideoRenderer",
+                        ):
+                            renderer = node.get(renderer_key)
+                            if isinstance(renderer, dict) and renderer.get("videoId"):
+                                found.append({
+                                    "id": renderer["videoId"],
+                                    "title": (
+                                        renderer.get("title", {})
+                                        .get("runs", [{}])[0].get("text")
+                                        or renderer.get("title", {}).get("simpleText")
+                                    ),
+                                    "url": (
+                                        "https://www.youtube.com/watch?v="
+                                        + renderer["videoId"]
+                                    ),
+                                })
+                        for value in node.values():
+                            found.extend(collect_mix_items(value))
+                    elif isinstance(node, list):
+                        for value in node:
+                            found.extend(collect_mix_items(value))
+                    return found
+
+                seen_ids = set()
+                for entry in collect_mix_items(mix_data):
+                    if entry["id"] not in seen_ids:
+                        seen_ids.add(entry["id"])
+                        entries.append(entry)
+            except Exception as exc:
+                extraction_error = exc
+                logger.warning("InnerTube Mix extraction failed: %s", exc)
+
+        # Normal playlists, and Mix fallback when InnerTube returns no queue.
+        if not entries:
+            try:
+                playlist_info = playlist_yt.extract_info(payload.url, download=False)
+                entries = [
+                    entry for entry in (playlist_info or {}).get("entries", [])
+                    if entry and entry.get("id")
+                ]
+            except Exception as exc:
+                logger.exception("Playlist extraction failed")
+                if extraction_error is None:
+                    extraction_error = exc
+
+        if not entries and extraction_error is not None:
+            logger.warning("No playlist entries extracted: %s", extraction_error)
         if not entries:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
