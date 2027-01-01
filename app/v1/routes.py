@@ -38,7 +38,8 @@ from app.utils import (
 )
 from app.v1.utils import get_extracted_info
 from sqlmodel import Session, select
-from app.db import CustomerAPIKey, CustomerUsage, engine
+from sqlalchemy import update
+from app.db import CustomerAccount, CustomerAPIKey, CustomerUsage, engine
 from app.utils import utc_now
 
 router = APIRouter(prefix="/v1")
@@ -501,7 +502,48 @@ def _record_customer_download(uid: str | None, payload: models.MediaDownloadProc
         session.commit()
 
 
+def _change_customer_credit(uid: str, delta: int):
+    """Atomically reserve or refund one customer download credit."""
+    with Session(engine) as session:
+        result = session.exec(
+            update(CustomerAccount)
+            .where(
+                CustomerAccount.uid == uid,
+                CustomerAccount.credits_remaining >= (1 if delta < 0 else 0),
+            )
+            .values(
+                credits_remaining=CustomerAccount.credits_remaining + delta,
+                updated_at=utc_now(),
+            )
+        )
+        session.commit()
+        if delta < 0 and result.rowcount != 1:
+            raise HTTPException(
+                status_code=402,
+                detail="No download credits remaining. Please add credits from Plans & Billing.",
+            )
+
+
 def real_download_process(
+    request: Request | WebSocket,
+    payload: models.MediaDownloadProcessPayload,
+    progress_hooks: list[t.Callable] = [],
+    **kwargs,
+) -> models.MediaDownloadResponse:
+    uid = _customer_uid_for_download(request)
+    if uid:
+        _change_customer_credit(uid, -1)
+    try:
+        return _real_download_process_inner(
+            request, payload, progress_hooks=progress_hooks, **kwargs
+        )
+    except Exception:
+        if uid:
+            _change_customer_credit(uid, 1)
+        raise
+
+
+def _real_download_process_inner(
     request: Request | WebSocket,
     payload: models.MediaDownloadProcessPayload,
     progress_hooks: list[t.Callable] = [],
