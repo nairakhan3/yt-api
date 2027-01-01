@@ -76,6 +76,64 @@ body{padding:0!important;background:#080b16!important}
 @media(max-width:640px){.wrap{display:flex!important;flex-direction:column!important;padding:0 10px 16px!important;gap:12px!important}.wrap>.top{height:auto;min-height:68px;padding:12px 4px}.dash-sidebar{position:static;min-height:0;width:100%;display:flex;flex-direction:row;flex-wrap:wrap;padding:9px;gap:6px}.side-label,.side-bottom{display:none}.side-link{padding:9px 10px;font-size:11px}.dash-main{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.dash-main>.panel,.dash-main>#owner-home,.dash-main>#owner-key-panel,.dash-main>#owner-plan-panel,.dash-main>#telegram-links,.dash-main>#owner-docs{grid-column:1;padding:16px}.dash-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap>footer{width:100%;margin:8px 0}}
 @media(max-width:400px){.dash-main .grid{grid-template-columns:1fr}}
 
+/* Mobile: preserve the desktop-wide customer dashboard; swipe horizontally */
+@media(max-width:640px){
+  body{overflow-x:auto!important}
+  .wrap:not(:has(.dash-sidebar)){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:14px!important;width:1100px!important;min-width:1100px!important;max-width:none!important;padding:0 18px 20px!important;margin:0!important}
+  .wrap:not(:has(.dash-sidebar))>.top,.wrap:not(:has(.dash-sidebar))>footer{grid-column:1/-1!important}
+  .wrap:not(:has(.dash-sidebar))>.panel{grid-column:auto!important;margin:0!important;padding:22px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel:first-of-type{grid-column:1/-1!important}
+  .wrap:not(:has(.dash-sidebar)) .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+
+/* Customer dashboard: one tight horizontal row, no oversized blank gaps */
+@media(min-width:0px){
+  .wrap:not(:has(.dash-sidebar)){
+    display:grid!important;
+    grid-template-columns:repeat(6,320px)!important;
+    grid-template-rows:78px auto auto!important;
+    grid-auto-flow:row!important;
+    gap:6px!important;
+    width:max-content!important;
+    min-width:100%!important;
+    max-width:none!important;
+    padding:0 8px 12px!important;
+    margin:0!important;
+    align-items:start!important;
+  }
+  .wrap:not(:has(.dash-sidebar))>.top{
+    grid-column:1/-1!important;grid-row:1!important;
+    height:78px!important;min-height:78px!important;
+    margin:0!important;gap:10px!important;flex-wrap:nowrap!important;
+    white-space:nowrap!important;
+  }
+  .wrap:not(:has(.dash-sidebar))>.top>nav{margin-left:auto!important;flex-wrap:nowrap!important}
+  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature{margin:0 8px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel{
+    grid-row:2!important;grid-column:auto!important;
+    width:320px!important;min-width:320px!important;height:fit-content!important;
+    min-height:0!important;margin:0!important;padding:14px!important;
+    overflow:hidden!important;
+  }
+  .wrap:not(:has(.dash-sidebar))>.panel:first-of-type{grid-column:auto!important}
+  .wrap:not(:has(.dash-sidebar))>.panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel .tile{padding:10px!important}
+  .wrap:not(:has(.dash-sidebar))>footer{grid-column:1/-1!important;grid-row:3!important;width:100%!important;margin:6px 0!important}
+}
+@media(max-width:640px){
+  body{overflow-x:auto!important}
+  .wrap:not(:has(.dash-sidebar)){padding:0 6px 10px!important;grid-template-columns:repeat(6,300px)!important;grid-template-rows:72px auto auto!important;gap:5px!important}
+  .wrap:not(:has(.dash-sidebar))>.top{height:72px!important;min-height:72px!important;padding:0 3px!important;gap:7px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .brand{font-size:11px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .tag{font-size:8px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature{gap:6px!important;padding:3px 7px 3px 4px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature img{width:44px!important;height:44px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature span{font-size:10px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .btn{padding:7px 8px!important;font-size:10px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel{width:300px!important;min-width:300px!important;min-height:0!important;padding:12px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+}
+
 /* SMART BOY animated owner signature */
 .smartboy-signature{display:inline-flex;align-items:center;gap:11px;margin-left:clamp(12px,2vw,30px);padding:7px 16px 7px 8px;border:1px solid transparent;border-radius:999px;background:linear-gradient(#0b1221,#0b1221) padding-box,conic-gradient(from 0deg,#00e5ff,#a855f7,#ff2da6,#00e5ff) border-box;box-shadow:0 0 18px #00e5ff25;animation:smartOrbit 5s linear infinite;white-space:nowrap}
 .smartboy-signature img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #00e5ff;box-shadow:0 0 12px #00e5ff88;animation:smartPulse 2.6s ease-in-out infinite}
@@ -85,16 +143,200 @@ body{padding:0!important;background:#080b16!important}
 @keyframes smartTextFlow{to{background-position:250% center}}
 @media(max-width:640px){.smartboy-signature{margin:8px 0 0 0;padding:5px 12px 5px 6px}.smartboy-signature img{width:56px;height:56px}.smartboy-signature span{font-size:11px}}
 
-/* Restore original customer dashboard layout and keep key creation inline */
-.wrap:not(:has(.dash-sidebar)){display:block!important;width:100%!important;min-width:0!important;max-width:none!important;padding:0 4px!important;margin:8px auto!important}
-.wrap:not(:has(.dash-sidebar))>.top,.wrap:not(:has(.dash-sidebar))>footer{width:100%!important}
-.wrap:not(:has(.dash-sidebar))>section.panel{width:100%!important;min-width:0!important;height:auto!important;margin:15px 0!important;padding:25px!important}
-.wrap:not(:has(.dash-sidebar))>section.panel:before{display:none!important;content:none!important}
-.wrap:not(:has(.dash-sidebar)) .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
-@media(max-width:1100px){.wrap:not(:has(.dash-sidebar)) .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:640px){.wrap:not(:has(.dash-sidebar))>section.panel{padding:16px!important}.wrap:not(:has(.dash-sidebar)) .grid{grid-template-columns:1fr!important}}
-/* Keep API key name and Generate button on one line */
-.wrap:not(:has(.dash-sidebar))>#mykeys #create{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important}
-.wrap:not(:has(.dash-sidebar))>#mykeys #create #keyname{flex:1 1 0!important;width:1%!important;min-width:0!important;max-width:none!important}
-.wrap:not(:has(.dash-sidebar))>#mykeys #create #make{flex:0 0 auto!important;white-space:nowrap!important;padding:10px 11px!important;font-size:11px!important}
-@media(max-width:640px){.wrap:not(:has(.dash-sidebar))>#mykeys #create{gap:5px!important}.wrap:not(:has(.dash-sidebar))>#mykeys #create #keyname{font-size:11px!important;padding:9px 7px!important}.wrap:not(:has(.dash-sidebar))>#mykeys #create #make{font-size:10px!important;padding:9px 8px!important}}
+/* SMART MUSIC API — premium customer console refresh */
+.wrap:not(:has(.dash-sidebar))>section.panel{
+  position:relative!important;box-sizing:border-box!important;
+  border:1px solid rgba(88,190,255,.22)!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(15,25,48,.97),rgba(9,15,31,.98) 58%,rgba(24,15,48,.96))!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055),0 0 20px rgba(0,210,255,.055)!important;
+  color:#eef7ff!important;padding:38px 14px 15px!important;
+  overflow:hidden!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel:before{
+  position:absolute!important;top:11px!important;right:13px!important;
+  display:grid!important;place-items:center!important;width:30px!important;height:23px!important;
+  border-radius:8px!important;border:1px solid rgba(0,229,255,.55)!important;
+  background:linear-gradient(110deg,rgba(0,229,255,.16),rgba(190,80,255,.18))!important;
+  color:#7cecff!important;font-size:11px!important;font-weight:900!important;letter-spacing:.08em!important;
+  box-shadow:0 0 13px rgba(0,229,255,.12)!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(1):before{content:"01"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(2):before{content:"02"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(3):before{content:"03"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(4):before{content:"04"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(5):before{content:"05"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(6):before{content:"06"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .eyebrow{
+  color:#63ddf5!important;letter-spacing:.14em!important;font-size:9px!important;font-weight:900!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel h1,
+.wrap:not(:has(.dash-sidebar))>section.panel h2{color:#f5f9ff!important;letter-spacing:-.025em!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .muted{color:#aabbd2!important;line-height:1.5!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .tile{
+  background:linear-gradient(140deg,rgba(30,49,78,.8),rgba(19,29,52,.88))!important;
+  border:1px solid rgba(128,190,255,.15)!important;border-radius:13px!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel .credit{
+  border:1px solid rgba(0,220,255,.25)!important;border-radius:16px!important;
+  background:linear-gradient(115deg,rgba(0,184,220,.13),rgba(135,70,230,.16),rgba(255,75,184,.09))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;padding:13px!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel .num{color:#79edff!important;text-shadow:0 0 18px rgba(0,220,255,.22)!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .btn.primary{
+  background:linear-gradient(105deg,#087fbd,#6752d9,#a13dc2)!important;
+  border:1px solid rgba(150,220,255,.35)!important;box-shadow:0 5px 17px rgba(40,130,220,.2)!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel input{
+  background:#101d33!important;color:#f3f8ff!important;border:1px solid rgba(112,190,255,.28)!important;border-radius:10px!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel .usagebar{height:9px!important;border-radius:99px!important;background:#172943!important;overflow:hidden!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .usagefill{border-radius:99px!important;background:linear-gradient(90deg,#00d5ef,#7d68ff,#f04fb9)!important;box-shadow:0 0 12px rgba(0,210,255,.3)!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .item{background:rgba(15,31,54,.88)!important;border:1px solid rgba(100,190,255,.2)!important;border-radius:12px!important;padding:11px!important}
+.wrap:not(:has(.dash-sidebar))>footer{color:#9eafc8!important}
+.wrap:not(:has(.dash-sidebar))>footer a{color:#69ddf5!important;font-weight:800!important}
+@media(max-width:640px){
+ .wrap:not(:has(.dash-sidebar))>section.panel{padding:36px 12px 13px!important;border-radius:17px!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel .head{gap:8px!important;align-items:flex-start!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel h1{font-size:18px!important;line-height:1.25!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel h2{font-size:15px!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel .credit{padding:11px!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel .grid{gap:6px!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel .tile{padding:9px!important}
+}
+
+/* Keep customer API-key generator on one single line */
+.wrap:not(:has(.dash-sidebar))>#mykeys #create{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important;
+}
+.wrap:not(:has(.dash-sidebar))>#mykeys #create #keyname{
+ flex:1 1 0!important;width:1%!important;min-width:0!important;max-width:none!important;
+}
+.wrap:not(:has(.dash-sidebar))>#mykeys #create #make{
+ flex:0 0 auto!important;white-space:nowrap!important;padding:10px 11px!important;
+ font-size:11px!important;
+}
+@media(max-width:640px){
+ .wrap:not(:has(.dash-sidebar))>#mykeys #create{gap:5px!important}
+ .wrap:not(:has(.dash-sidebar))>#mykeys #create #keyname{font-size:11px!important;padding:9px 7px!important}
+ .wrap:not(:has(.dash-sidebar))>#mykeys #create #make{font-size:10px!important;padding:9px 8px!important}
+}
+\n
+/* Customer dashboard — ShrutiAPI-style authenticated workspace */
+body{padding:0!important;background:#080b16!important}
+.wrap{display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;grid-template-rows:76px minmax(calc(100vh - 110px),auto) auto!important;gap:0 22px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 28px 22px!important;align-items:start}
+.wrap>.top{grid-column:1/-1!important;grid-row:1!important;width:100%;height:76px;margin:0!important;padding:0 8px;border-bottom:1px solid #263653;display:flex;align-items:center}
+.dash-sidebar{grid-column:1;grid-row:2;position:sticky;top:16px;min-height:calc(100vh - 112px);padding:20px 12px;border:1px solid #273752;border-radius:18px;background:linear-gradient(180deg,#121b2e,#0c1322);box-shadow:0 12px 34px #0006;display:flex;flex-direction:column;gap:7px}
+.side-label{padding:4px 12px 10px;color:#8192ad;font-size:10px;font-weight:900;letter-spacing:.18em}
+.side-link{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;border-radius:11px;text-decoration:none;color:#c7d3e8;font-weight:750;font-size:13px;transition:.2s}
+.side-link:hover,.side-link.active{color:#fff;border-color:#00e5ff66;background:linear-gradient(100deg,#00e5ff20,#a900ff18);box-shadow:inset 3px 0 #00e5ff,0 0 18px #00e5ff12}
+.side-bottom{margin-top:auto;padding:16px 12px 4px;border-top:1px solid #283751;color:#00e5ff;font-size:11px;font-weight:900;letter-spacing:.08em;line-height:1.8}
+.side-bottom small{color:#8292ad;font-size:9px;letter-spacing:.16em}
+.dash-main{grid-column:2;grid-row:2;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:16px}
+.dash-main>.panel{min-width:0;width:100%;margin:0!important;padding:clamp(18px,2vw,27px);border-radius:18px}
+.dash-main>#overview,.dash-main>#telegram-links,.dash-main>#mykeys{grid-column:1/-1}
+.dash-main>#notifications{grid-column:1}
+.dash-main>#account-settings,.dash-main>#security{grid-column:2}
+.dash-main .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wrap>footer{grid-column:2;grid-row:3;text-align:center;margin:18px 0 0}
+#mykeys #create{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important}
+#mykeys #create #keyname{flex:1 1 0!important;width:1%!important;min-width:0!important;max-width:none!important}
+#mykeys #create #make{flex:0 0 auto!important;white-space:nowrap!important;padding:10px 12px!important;font-size:12px!important}
+.overview-status-grid{margin-top:14px}
+#notifications .item{margin:10px 0}
+#security-logout{margin-top:8px}
+@media(max-width:1050px){.wrap{grid-template-columns:205px minmax(0,1fr)!important;padding:0 14px 18px!important;column-gap:14px!important}.dash-main{grid-template-columns:minmax(0,1fr)}.dash-main>.panel,.dash-main>#overview,.dash-main>#telegram-links,.dash-main>#mykeys,.dash-main>#notifications,.dash-main>#account-settings,.dash-main>#security{grid-column:1}.dash-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.wrap{display:flex!important;flex-direction:column!important;padding:0 10px 16px!important;gap:12px!important}.wrap>.top{height:auto;min-height:68px;padding:12px 4px}.dash-sidebar{position:static;min-height:0;width:100%;display:flex;flex-direction:row;flex-wrap:wrap;padding:9px;gap:5px}.side-label,.side-bottom{display:none}.side-link{padding:8px 9px;font-size:11px}.dash-main{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.dash-main>.panel,.dash-main>#overview,.dash-main>#telegram-links,.dash-main>#mykeys,.dash-main>#notifications,.dash-main>#account-settings,.dash-main>#security{grid-column:1;padding:16px}.dash-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap>footer{width:100%;margin:8px 0}}
+@media(max-width:390px){.dash-main .grid{grid-template-columns:1fr}#mykeys #create #make{font-size:10px!important;padding:9px 8px!important}#mykeys #create #keyname{font-size:11px!important;padding:9px 7px!important}}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
+
+<aside class="dash-sidebar" aria-label="Dashboard navigation">
+  <div class="side-label">WORKSPACE</div>
+  <a class="side-link active" href="#overview">⌂ <span>Overview</span></a>
+  <a class="side-link" href="#mykeys">⌘ <span>API Keys</span></a>
+  <a class="side-link" href="#usage">▥ <span>Usage</span></a>
+  <a class="side-link" href="#plan">▦ <span>Plans</span></a>
+  <a class="side-link" href="#plan">▤ <span>Billing</span></a>
+  <a class="side-link" href="#notifications">♧ <span>Notifications</span></a>
+  <a class="side-link" href="/api/docs" target="_blank" rel="noopener">⌁ <span>API Documentation</span></a>
+  <a class="side-link" href="#support">➤ <span>Support</span></a>
+  <a class="side-link" href="#account-settings">⚙ <span>Account Settings</span></a>
+  <a class="side-link" href="#security">♙ <span>Security</span></a>
+  <div class="side-bottom">SMART MUSIC API<br><small>USER DEVELOPER CONSOLE</small></div>
+</aside>
+<div class="dash-main">
+
+<section class="panel" id="overview"><div class="head"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Welcome to your workspace.</h1><div class="muted" id="status">Verifying your secure session…</div></div><div class="row"><button class="btn" id="logout">Log out ↗</button></div></div>
+<div class="credit"><div class="eyebrow">YOUR FREE STARTER PACK</div><div class="num" id="credits">—</div><h2 style="margin:7px 0 10px">FREE SONG DOWNLOADS</h2><div class="row" style="margin:12px 0"><span class="format">♫ Audio Downloads</span><span class="format">▶ Video Downloads</span></div><div class="muted">3,000 total one-time downloads shared across audio and video. Usage metering is not live yet, so availability is subject to activation.</div></div>
+<div class="grid"><div class="tile"><div class="eyebrow">ACCOUNT</div><b id="identity">Customer account</b><span class="muted" id="provider">Verified sign-in</span></div><div class="tile"><div class="eyebrow">PLAN</div><b>Free starter access</b><span class="muted">3,000 total one-time song downloads across audio and video, subject to activation and fair-use limits.</span></div></div>
+<div class="grid overview-status-grid">
+  <div class="tile"><div class="eyebrow">API KEY STATUS</div><b id="key-status">Checking your API key…</b><span class="muted" id="key-status-detail">Your account's key status appears here.</span></div>
+  <div class="tile"><div class="eyebrow">QUICK ACCESS</div><b><a href="/api/docs" target="_blank" rel="noopener">API documentation ↗</a></b><span class="muted">Endpoints, parameters and errors.</span></div>
+  <div class="tile"><div class="eyebrow">ACCOUNT SECURITY</div><b><a href="#security">Secure session ↗</a></b><span class="muted">Review your sign-in and security details.</span></div>
+</div></section>
+<section class="panel" id="usage"><div class="eyebrow">API ACTIVITY</div><h2>Usage overview</h2><div class="grid"><div class="tile"><b>API requests</b><span class="muted">Request tracking is not enabled yet.</span></div><div class="tile"><b>Total song downloads</b><div class="num" id="usage-used">0</div><span class="muted">Successful downloads counted</span></div><div class="tile"><b>Downloads remaining</b><div class="num" id="usage-remaining">3,000</div><span class="muted">From your one-time free pack</span></div><div class="tile"><b>♫ Audio downloads</b><div class="num" id="usage-audio">0</div></div><div class="tile"><b>▶ Video downloads</b><div class="num" id="usage-video">0</div></div></div><div class="usagebar" aria-label="Download credit usage"><div class="usagefill" id="usage-progress"></div></div><div class="muted" id="usage-caption">0 of 3,000 downloads used.</div><p class="muted">Counts update for successful downloads made with your customer API key (X-API-Key or Authorization: Bearer). Requests without a customer API key are not counted.</p></section>
+<section class="panel" id="plan"><div class="eyebrow">YOUR SUBSCRIPTION</div><h2>My plan</h2><div class="grid"><div class="tile"><b>Free · ₹0</b><span class="muted">3,000 one-time audio + video song-download credits.</span></div><div class="tile"><b>Starter Monthly · ₹50 / month</b><span class="muted">5,000 song downloads per month (audio + video combined).</span></div><div class="tile"><b>Unlimited Monthly · ₹100 / month</b><span class="muted">Unlimited song downloads during the monthly subscription period.</span></div></div><p class="muted">Monthly plan checkout and automatic credit enforcement are not enabled yet. Plan details are displayed for now.</p></section>
+
+<section class="panel" id="telegram-links"><div class="eyebrow">TELEGRAM COMMUNITY</div><h2>Connect with SMART MUSIC</h2><p class="muted">Official bots, community, support and developer links.</p><div class="row" style="flex-wrap:wrap;gap:11px"><a href="https://t.me/naira_x_music_bot" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ꜱᴛᴀʀᴛ ᴍᴜꜱɪᴄ ʙᴏᴛ</span></a><a href="https://t.me/smart_string_sessionbot" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ɢᴇɴᴇʀᴀᴛᴇ ꜱᴛʀɪɴɢ ꜱᴇꜱꜱɪᴏɴ</span></a><a href="https://t.me/+VpPYIq8Fvwg5MGQ0" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ᴊᴏɪɴ ᴏᴜʀ ᴄᴏᴍᴍᴜɴɪᴛʏ</span></a><a href="https://t.me/SMART_MUSIC_SUPPORT" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ɢᴇᴛ ʜᴇʟᴘ & ꜱᴜᴘᴘᴏʀᴛ</span></a><a href="https://t.me/SMART_OPll" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ᴄᴏɴᴛᴀᴄᴛ ᴏᴡɴᴇʀ</span></a></div></section>
+<section class="panel" id="support"><div class="eyebrow">NEED HELP?</div><h2>Developer support</h2><p class="muted">Contact the SMART MUSIC API support community for help with integration and API access.</p><a class="btn primary navlink" href="https://t.me/SMART_MUSIC_SUPPORT" target="_blank" rel="noopener"><span class="navicon telegram">➤</span> Contact Support ↗</a></section>
+<section class="panel" id="notifications"><div class="eyebrow">NOTIFICATIONS</div><h2>Recent activity</h2>
+  <div class="item"><b>Signed in</b><div class="muted" id="activity-signin">Checking sign-in activity…</div></div>
+  <div class="item"><b>Account created with your sign-in provider</b><div class="muted" id="activity-created">Checking account activity…</div></div>
+  <div class="item"><b>API documentation</b><div class="muted">Endpoints, parameters and errors. <a href="/api/docs" target="_blank" rel="noopener">Open documentation ↗</a></div></div>
+</section>
+<section class="panel" id="account-settings"><div class="eyebrow">ACCOUNT</div><h2>Account settings</h2>
+  <div class="grid">
+    <div class="tile"><b>Display name</b><span class="muted" id="settings-name">Loading…</span></div>
+    <div class="tile"><b>Email address</b><span class="muted" id="settings-email">Loading…</span></div>
+    <div class="tile"><b>Sign-in provider</b><span class="muted" id="settings-provider">Loading…</span></div>
+  </div>
+</section>
+<section class="panel" id="security"><div class="eyebrow">SECURITY</div><h2>Account security</h2>
+  <div class="item"><b>Authentication status</b><div class="muted" id="security-status">Checking your secure session…</div></div>
+  <p class="muted">Your dashboard uses verified sign-in sessions. Sign out when using a shared device.</p>
+  <button class="btn danger" id="security-logout" type="button">Sign out of this account</button>
+</section>
+<section class="panel" id="mykeys"><div class="eyebrow">MY API KEYS</div><h2>Create an API key</h2><p class="muted">Create a private key for your app or SMART MUSIC bot. The full key is shown only once. Keep it secret.</p>
+<form id="create" class="row"><input id="keyname" maxlength="80" value="SMART MUSIC BOT" aria-label="API key name" required><button class="btn primary" id="make" type="submit">＋ Generate API Key</button></form>
+<div id="newkey" class="item" hidden><b>Copy your new key now</b><p class="key" id="keyvalue"></p><div class="row"><button class="btn" id="copy">Copy key</button><span class="muted">It cannot be displayed again.</span></div></div><div class="status" id="message" role="status"></div>
+<div class="row" style="justify-content:space-between;margin-top:22px"><div><div class="eyebrow">YOUR KEYS</div><h2>Issued API keys</h2></div><button class="btn" id="refresh">Refresh</button></div><div id="keys" class="muted">Loading keys…</div></section>
+</div>
+<footer>© 2027 SMART MUSIC API · SECURE DEVELOPER ACCESS<br><a href="https://t.me/+VpPYIq8Fvwg5MGQ0">SMART KI DUNIYA</a> · <a href="https://t.me/SMART_MUSIC_SUPPORT">Support</a> · <a href="https://t.me/naira_x_music_bot">Naira Music Bot</a> · <a href="https://t.me/SMART_OPll">Owner</a> · Powered by <a href="https://t.me/SMART_OPll" target="_blank" rel="noopener">@SMART_OPll</a></footer></main>
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import{getAuth,onAuthStateChanged,signOut}from'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+const $=id=>document.getElementById(id);let auth,currentUser,latestKey='';
+async function ownerApi(path,options={}){const r=await fetch(path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||'Request failed');return d}
+async function showOwner(){
+ document.title='SMART MUSIC API • Dashboard';
+ document.querySelector('.wrap').innerHTML=`<header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">UNIFIED DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><div class="row"><span class="pill">OWNER ADMIN</span><button class="btn" id="logout">Log out ↗</button></div></header>
+ <aside class="dash-sidebar"><div class="side-label">WORKSPACE</div><a class="side-link active" href="#owner-home">⌂ <span>Overview</span></a><a class="side-link" href="#owner-key-panel">⌘ <span>API Key Manager</span></a><a class="side-link" href="#owner-plan-panel">▦ <span>Plans & Usage</span></a><a class="side-link" href="#telegram-links">✈ <span>Telegram Community</span></a><a class="side-link" href="#owner-docs">▤ <span>API Documentation</span></a><div class="side-bottom">SMART MUSIC API<br><small>OWNER CONSOLE</small></div></aside>
+ <main class="dash-main">
+ <section class="panel" id="owner-home"><div class="eyebrow">OWNER ACCOUNT</div><h1>Welcome, Owner</h1><div class="muted">Owner access verified. Manage API keys and platform controls here.</div></section>
+ <section class="panel" id="owner-key-panel"><div class="eyebrow">OWNER API KEY MANAGER</div><h2>Create an API key</h2><form id="owner-create" class="row"><input id="owner-keyname" maxlength="80" value="SMART MUSIC BOT" required><button class="btn primary" id="owner-make">＋ Generate API Key</button></form><div id="owner-newkey" class="item" hidden><b>Copy your new key now</b><p class="key" id="owner-keyvalue"></p><button class="btn" id="owner-copy">Copy key</button></div><div class="status" id="owner-message"></div><div class="row" style="justify-content:space-between;margin-top:22px"><h2>Issued API keys</h2><button class="btn" id="owner-refresh">Refresh</button></div><div id="owner-keys" class="muted">Loading keys…</div></section>
+ <section class="panel" id="owner-plan-panel"><div class="eyebrow">CUSTOMER & PLAN OVERVIEW</div><h2>Platform plans</h2><div class="grid"><div class="tile"><b>Free · ₹0</b><span class="muted">3,000 one-time audio + video song-download credits.</span></div><div class="tile"><b>Starter Monthly · ₹50 / month</b><span class="muted">5,000 song downloads per month (audio + video combined).</span></div><div class="tile"><b>Unlimited Monthly · ₹100 / month</b><span class="muted">Unlimited song downloads during the monthly subscription period.</span></div></div><p class="muted">Monthly plan checkout and automatic credit enforcement are not enabled yet.</p></section>
+ <section class="panel" id="telegram-links"><div class="eyebrow">TELEGRAM COMMUNITY</div><h2>Connect with SMART MUSIC</h2><p class="muted">Official bots, community, support and developer links.</p><div class="row" style="flex-wrap:wrap;gap:11px"><a href="https://t.me/naira_x_music_bot" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ꜱᴛᴀʀᴛ ᴍᴜꜱɪᴄ ʙᴏᴛ</span></a><a href="https://t.me/smart_string_sessionbot" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ɢᴇɴᴇʀᴀᴛᴇ ꜱᴛʀɪɴɢ ꜱᴇꜱꜱɪᴏɴ</span></a><a href="https://t.me/+VpPYIq8Fvwg5MGQ0" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ᴊᴏɪɴ ᴏᴜʀ ᴄᴏᴍᴍᴜɴɪᴛʏ</span></a><a href="https://t.me/SMART_MUSIC_SUPPORT" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ɢᴇᴛ ʜᴇʟᴘ & ꜱᴜᴘᴘᴏʀᴛ</span></a><a href="https://t.me/SMART_OPll" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;border-radius:13px;background:#229ED9;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.015em;box-shadow:0 5px 14px #229ed933"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M21.7 2.3 2.8 9.6c-1.3.5-1.3 1.4-.2 1.8l4.8 1.5 1.8 5.5c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.7-1.3ZM9 12.5l9.5-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.2L9 12.5Z"/></svg><span>ᴄᴏɴᴛᴀᴄᴛ ᴏᴡɴᴇʀ</span></a></div></section>
+ <section class="panel" id="owner-docs"><div class="eyebrow">OWNER DEVELOPER RESOURCES</div><h2>API documentation</h2><p class="muted">SMART MUSIC API endpoint reference and interactive Swagger documentation.</p><div class="item" style="padding:0;overflow:hidden"><iframe title="SMART MUSIC API documentation" src="/api/docs" style="display:block;width:100%;height:720px;border:0;background:#fff"></iframe></div><p class="muted">If the embedded docs do not load, <a href="/api/docs" target="_blank" rel="noopener">open API documentation in a new tab</a>.</p></section></main> <footer>SMART MUSIC API · OWNER CONSOLE<br><a href="/">Home</a> · <a href="https://t.me/SMART_MUSIC_SUPPORT">Support</a> · Powered by <a href="https://t.me/SMART_OPll" target="_blank" rel="noopener">@SMART_OPll</a></footer>`;
+ let key='';const msg=$('owner-message'),list=$('owner-keys');
+ async function load(){try{const d=await ownerApi('/api/owner/keys');list.replaceChildren();if(!d.keys.length){list.textContent='No API keys generated yet.';return}for(const k of d.keys){const el=document.createElement('div');el.className='item';const title=document.createElement('b');title.textContent=k.name;const meta=document.createElement('div');meta.className='muted';meta.textContent='Created '+new Date(k.created_at).toLocaleString();const prefix=document.createElement('div');prefix.className='key';prefix.textContent=k.prefix+'••••••••';const btn=document.createElement('button');btn.className='btn danger';btn.textContent=k.revoked?'Revoked':'Revoke';btn.disabled=k.revoked;btn.onclick=async()=>{if(confirm('Revoke this API key?')){try{await ownerApi('/api/owner/keys/'+k.id,{method:'DELETE'});load()}catch(e){msg.textContent=e.message}}};el.append(title,meta,prefix,btn);list.append(el)}}catch(e){list.textContent=e.message}}
+ $('owner-create').onsubmit=async e=>{e.preventDefault();$('owner-make').disabled=true;try{const d=await ownerApi('/api/owner/keys',{method:'POST',body:JSON.stringify({name:$('owner-keyname').value})});key=d.api_key;$('owner-keyvalue').textContent=key;$('owner-newkey').hidden=false;msg.textContent='Key created. Copy and store it safely.';load()}catch(e){msg.textContent=e.message}finally{$('owner-make').disabled=false}};
+ $('owner-copy').onclick=async()=>{try{await navigator.clipboard.writeText(key);msg.textContent='Key copied.'}catch(e){msg.textContent='Copy failed; select the key manually.'}};
+ $('owner-refresh').onclick=load;$('logout').onclick=async()=>{await ownerApi('/api/owner/logout',{method:'POST'});location.href='/login.html'};await load();
+}
+(async()=>{try{const owner=await ownerApi('/api/owner/me');if(owner.authenticated){await showOwner(owner);return}}catch(e){}
+ try{const r=await fetch('/api/auth/config');if(!r.ok)throw new Error((await r.json()).detail||'Login is not configured.');auth=getAuth(initializeApp(await r.json()));onAuthStateChanged(auth,user=>{if(!user){location.href='/login.html';return}boot(user)})}catch(e){$('status').textContent=e.message}})();
+async function api(path,options={}){if(!currentUser)throw new Error('Please sign in again.');const token=await currentUser.getIdToken();const r=await fetch(path,{...options,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||'Request failed');return d}
+async function loadUsage(){try{const d=await api('/api/auth/usage');$('usage-used').textContent=Number(d.used).toLocaleString('en-IN');$('usage-remaining').textContent=Number(d.remaining).toLocaleString('en-IN');$('usage-audio').textContent=Number(d.audio_downloads).toLocaleString('en-IN');$('usage-video').textContent=Number(d.video_downloads).toLocaleString('en-IN');$('usage-progress').style.width=Math.max(0,Math.min(100,Number(d.progress_percent)||0))+'%';$('usage-caption').textContent=Number(d.used).toLocaleString('en-IN')+' of '+Number(d.total_credits).toLocaleString('en-IN')+' downloads used.'}catch(e){$('usage-caption').textContent='Usage could not be loaded: '+e.message}}
+async function loadKeys(){try{const d=await api('/api/auth/keys');const active=d.keys.filter(k=>!k.revoked).length;$('key-status').textContent=active?'Active API key available':'You do not have an API key yet';$('key-status-detail').textContent=active?active+' active key'+(active===1?'':'s')+' on your account.':'Generate your key to start sending requests.';$('keys').replaceChildren();if(!d.keys.length){$('keys').textContent='No API keys generated yet.';return}for(const k of d.keys){const el=document.createElement('div');el.className='item';const info=document.createElement('div');const name=document.createElement('b');name.textContent=k.name;const date=document.createElement('div');date.className='muted';date.textContent='Created '+new Date(k.created_at).toLocaleString();const prefix=document.createElement('div');prefix.className='key';prefix.textContent=k.prefix+'••••••••';info.append(name,date,prefix);const btn=document.createElement('button');btn.className='btn danger';btn.textContent=k.revoked?'Revoked':'Revoke';btn.disabled=k.revoked;btn.onclick=async()=>{if(!confirm('Revoke this API key? It cannot be used again.'))return;try{await api('/api/auth/keys/'+k.id,{method:'DELETE'});await loadKeys()}catch(e){$('message').textContent=e.message}};el.append(info,btn);$('keys').append(el)}}catch(e){$('keys').textContent=e.message}}
+async function boot(user){currentUser=user;try{await api('/api/auth/session',{method:'POST',body:JSON.stringify({})});const d=await api('/api/auth/me');$('identity').textContent=d.display_name||d.email||'Customer';$('provider').textContent='Signed in with '+d.provider;$('credits').textContent=Number(d.credits_remaining).toLocaleString('en-IN');$('status').textContent='Secure session verified.';$('settings-name').textContent=d.display_name||'Customer';$('settings-email').textContent=d.email||'Not provided';$('settings-provider').textContent=d.provider||'Verified provider';$('security-status').textContent='Secure session verified for '+(d.email||'this account')+'.';const fmt=v=>v?new Date(v).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Not available';$('activity-signin').textContent=fmt(user.metadata?.lastSignInTime);$('activity-created').textContent=fmt(user.metadata?.creationTime);await Promise.all([loadKeys(),loadUsage()])}catch(e){$('status').textContent=e.message}}
+
+async function generateCustomerKey(){const b=$('make');if(b.disabled)return;const name=$('keyname').value.trim();if(!name){$('message').textContent='Please enter an API key name.';$('keyname').focus();return}b.disabled=true;$('message').textContent='Generating…';try{const d=await api('/api/auth/keys',{method:'POST',body:JSON.stringify({name})});latestKey=d.api_key;$('keyvalue').textContent=latestKey;$('newkey').hidden=false;$('message').textContent='API key created. Copy and store it safely.';await loadKeys()}catch(err){$('message').textContent=err.message}finally{b.disabled=false}}
+const createForm=$('create');const makeButton=$('make');
+createForm.addEventListener('submit',e=>e.preventDefault());
+makeButton.type='button';
+makeButton.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();await generateCustomerKey()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(latestKey);$('message').textContent='Key copied.'}catch(e){$('message').textContent='Copy failed. Select and copy the key manually.'}};
+$('refresh').onclick=loadKeys;$('logout').onclick=async()=>{if(auth)await signOut(auth);location.href='/login.html'};$('security-logout').onclick=async()=>{if(auth)await signOut(auth);location.href='/login.html'};document.querySelectorAll('.dash-sidebar .side-link[href^="#"]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.dash-sidebar .side-link').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+</script></body></html>
