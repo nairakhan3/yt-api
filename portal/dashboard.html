@@ -39,6 +39,18 @@ a{color:#55eaff}
 .tile:hover,.item:hover{border-color:#00e5ff;box-shadow:0 0 22px #00e5ff25,0 12px 24px #0005}
 .btn:hover{box-shadow:0 0 18px #00e5ff45,0 7px 17px #0005}
 @media(prefers-reduced-motion:reduce){.panel,.btn.primary,.btn.premium,.usagefill{animation:none!important}}
+
+/* Wide dashboard layout: use the screen horizontally, not as a tall stack */
+html,body{width:100%;max-width:none}
+body{padding:10px 14px}
+.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;width:100%;max-width:none;margin:0 auto;padding:0}
+.wrap>.top,.wrap>footer{grid-column:1/-1;width:100%}
+.wrap>.panel{width:100%;min-width:0;margin:0;padding:clamp(18px,2vw,30px)}
+.wrap>.panel:nth-of-type(1),.wrap>#owner-docs{grid-column:1/-1}
+.wrap .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1600px){.wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap>.panel:nth-of-type(1),.wrap>#owner-docs{grid-column:1/-1}}
+@media(max-width:760px){body{padding:9px}.wrap{grid-template-columns:minmax(0,1fr);gap:12px}.wrap>.top,.wrap>footer,.wrap>.panel,.wrap>.panel:nth-of-type(1),.wrap>#owner-docs{grid-column:1}.wrap .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.wrap .grid{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#plan"><span class="navicon">♛</span> My Plan</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 <section class="panel"><div class="head"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Welcome to your workspace.</h1><div class="muted" id="status">Verifying your secure session…</div></div><div class="row"><a class="btn premium" href="#plan">👑 MY PLAN</a><button class="btn" id="logout">Log out ↗</button></div></div>
