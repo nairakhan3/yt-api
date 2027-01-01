@@ -372,6 +372,32 @@ input::placeholder,textarea::placeholder{color:#d9eaff!important}
  .wrap:not(:has(.dash-sidebar))>.panel{width:290px!important;min-width:290px!important}
 }
 
+
+/* FIX: customer dashboard was excluded by :not(:has(.dash-sidebar)); target its actual #overview page */
+html,body{min-height:100%;background:transparent!important}
+body{position:relative;isolation:isolate;background:transparent!important;overflow-x:auto!important}
+body::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background-image:url("https://PurviBox.vercel.app/1798828443587.jpg")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important}
+body::after{display:none!important;content:none!important}
+.wrap:has(#overview){display:grid!important;grid-template-columns:230px minmax(0,1fr)!important;grid-template-rows:76px auto auto!important;gap:0 16px!important;width:max-content!important;min-width:100%!important;max-width:none!important;margin:0!important;padding:0 12px 18px!important;align-items:start!important}
+.wrap:has(#overview)>.top{grid-column:1/-1!important;grid-row:1!important;width:100%!important;min-width:100%!important}
+.wrap:has(#overview)>.dash-sidebar{grid-column:1!important;grid-row:2!important;position:sticky!important;top:8px!important;width:230px!important;min-height:calc(100vh - 100px)!important}
+.wrap:has(#overview)>.dash-main{grid-column:2!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(300px,1fr))!important;grid-auto-flow:row!important;align-content:start!important;gap:12px!important;width:calc(100vw - 280px)!important;min-width:620px!important}
+.wrap:has(#overview)>.dash-main>.panel{grid-column:auto!important;width:100%!important;min-width:0!important;margin:0!important;padding:18px!important}
+.wrap:has(#overview)>.dash-main>#telegram-links{grid-column:1/-1!important}
+.wrap:has(#overview)>footer{grid-column:2!important;grid-row:3!important;width:100%!important}
+.wrap:has(#overview) .dash-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:760px){
+ body{overflow-x:auto!important}
+ .wrap:has(#overview){grid-template-columns:145px minmax(620px,1fr)!important;grid-template-rows:68px auto auto!important;gap:0 8px!important;width:max-content!important;min-width:100%!important;padding:0 6px 12px!important}
+ .wrap:has(#overview)>.top{height:68px!important;min-height:68px!important;padding:0 4px!important;gap:6px!important;white-space:nowrap!important}
+ .wrap:has(#overview)>.dash-sidebar{width:145px!important;min-height:calc(100vh - 90px)!important;padding:8px!important;gap:5px!important}
+ .wrap:has(#overview)>.dash-sidebar .side-link{padding:9px 7px!important;font-size:10px!important;gap:6px!important}
+ .wrap:has(#overview)>.dash-main{width:620px!important;min-width:620px!important;grid-template-columns:repeat(2,300px)!important;gap:8px!important}
+ .wrap:has(#overview)>.dash-main>.panel{width:300px!important;min-width:300px!important;padding:12px!important}
+ .wrap:has(#overview)>.dash-main>#telegram-links{grid-column:1/-1!important;width:608px!important}
+ .wrap:has(#overview)>footer{grid-column:2!important;width:620px!important}
+}
+
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 
