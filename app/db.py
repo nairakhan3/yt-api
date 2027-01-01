@@ -41,7 +41,7 @@ class CustomerAccount(SQLModel, table=True):
     email: str | None = Field(default=None, index=True, max_length=320)
     display_name: str | None = Field(default=None, max_length=160)
     provider: str = Field(default="unknown", max_length=32)
-    credits_remaining: int = Field(default=3000, ge=0)
+    credits_remaining: int = Field(default=2000, ge=0)
     created_at: datetime = Field(default_factory=utc_now)
     updated_at: datetime = Field(default_factory=utc_now)
 
@@ -63,6 +63,18 @@ class CustomerAPIKey(SQLModel, table=True):
     key_hash: str = Field(index=True, max_length=64)
     created_at: datetime = Field(default_factory=utc_now)
     revoked_at: datetime | None = None
+
+
+
+class PaymentOrder(SQLModel, table=True):
+    """Razorpay order mapped to the authenticated customer and fixed plan."""
+    order_id: str = Field(primary_key=True, max_length=64)
+    uid: str = Field(index=True, max_length=128)
+    plan_id: str = Field(max_length=32)
+    amount_paise: int = Field(ge=1)
+    payment_id: str | None = Field(default=None, index=True, unique=True, max_length=64)
+    created_at: datetime = Field(default_factory=utc_now)
+    paid_at: datetime | None = None
 
 
 def create_tables():
