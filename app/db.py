@@ -65,6 +65,18 @@ class CustomerAPIKey(SQLModel, table=True):
     revoked_at: datetime | None = None
 
 
+
+class PaymentOrder(SQLModel, table=True):
+    """Razorpay order mapped to the authenticated customer and fixed plan."""
+    order_id: str = Field(primary_key=True, max_length=64)
+    uid: str = Field(index=True, max_length=128)
+    plan_id: str = Field(max_length=32)
+    amount_paise: int = Field(ge=1)
+    payment_id: str | None = Field(default=None, index=True, unique=True, max_length=64)
+    created_at: datetime = Field(default_factory=utc_now)
+    paid_at: datetime | None = None
+
+
 def create_tables():
     SQLModel.metadata.create_all(bind=engine)
 
