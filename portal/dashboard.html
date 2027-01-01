@@ -142,6 +142,68 @@ body{padding:0!important;background:#080b16!important}
 @keyframes smartPulse{0%,100%{transform:scale(1);box-shadow:0 0 10px #00e5ff66}50%{transform:scale(1.07);box-shadow:0 0 22px #d946efaa}}
 @keyframes smartTextFlow{to{background-position:250% center}}
 @media(max-width:640px){.smartboy-signature{margin:8px 0 0 0;padding:5px 12px 5px 6px}.smartboy-signature img{width:56px;height:56px}.smartboy-signature span{font-size:11px}}
+
+/* SMART MUSIC API — premium customer console refresh */
+.wrap:not(:has(.dash-sidebar))>section.panel{
+  position:relative!important;box-sizing:border-box!important;
+  border:1px solid rgba(88,190,255,.22)!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(15,25,48,.97),rgba(9,15,31,.98) 58%,rgba(24,15,48,.96))!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055),0 0 20px rgba(0,210,255,.055)!important;
+  color:#eef7ff!important;padding:38px 14px 15px!important;
+  overflow:hidden!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel:before{
+  position:absolute!important;top:11px!important;right:13px!important;
+  display:grid!important;place-items:center!important;width:30px!important;height:23px!important;
+  border-radius:8px!important;border:1px solid rgba(0,229,255,.55)!important;
+  background:linear-gradient(110deg,rgba(0,229,255,.16),rgba(190,80,255,.18))!important;
+  color:#7cecff!important;font-size:11px!important;font-weight:900!important;letter-spacing:.08em!important;
+  box-shadow:0 0 13px rgba(0,229,255,.12)!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(1):before{content:"01"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(2):before{content:"02"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(3):before{content:"03"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(4):before{content:"04"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(5):before{content:"05"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel:nth-of-type(6):before{content:"06"!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .eyebrow{
+  color:#63ddf5!important;letter-spacing:.14em!important;font-size:9px!important;font-weight:900!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel h1,
+.wrap:not(:has(.dash-sidebar))>section.panel h2{color:#f5f9ff!important;letter-spacing:-.025em!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .muted{color:#aabbd2!important;line-height:1.5!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .tile{
+  background:linear-gradient(140deg,rgba(30,49,78,.8),rgba(19,29,52,.88))!important;
+  border:1px solid rgba(128,190,255,.15)!important;border-radius:13px!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel .credit{
+  border:1px solid rgba(0,220,255,.25)!important;border-radius:16px!important;
+  background:linear-gradient(115deg,rgba(0,184,220,.13),rgba(135,70,230,.16),rgba(255,75,184,.09))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;padding:13px!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel .num{color:#79edff!important;text-shadow:0 0 18px rgba(0,220,255,.22)!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .btn.primary{
+  background:linear-gradient(105deg,#087fbd,#6752d9,#a13dc2)!important;
+  border:1px solid rgba(150,220,255,.35)!important;box-shadow:0 5px 17px rgba(40,130,220,.2)!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel input{
+  background:#101d33!important;color:#f3f8ff!important;border:1px solid rgba(112,190,255,.28)!important;border-radius:10px!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel .usagebar{height:9px!important;border-radius:99px!important;background:#172943!important;overflow:hidden!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .usagefill{border-radius:99px!important;background:linear-gradient(90deg,#00d5ef,#7d68ff,#f04fb9)!important;box-shadow:0 0 12px rgba(0,210,255,.3)!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .item{background:rgba(15,31,54,.88)!important;border:1px solid rgba(100,190,255,.2)!important;border-radius:12px!important;padding:11px!important}
+.wrap:not(:has(.dash-sidebar))>footer{color:#9eafc8!important}
+.wrap:not(:has(.dash-sidebar))>footer a{color:#69ddf5!important;font-weight:800!important}
+@media(max-width:640px){
+ .wrap:not(:has(.dash-sidebar))>section.panel{padding:36px 12px 13px!important;border-radius:17px!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel .head{gap:8px!important;align-items:flex-start!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel h1{font-size:18px!important;line-height:1.25!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel h2{font-size:15px!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel .credit{padding:11px!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel .grid{gap:6px!important}
+ .wrap:not(:has(.dash-sidebar))>section.panel .tile{padding:9px!important}
+}
 \n</style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 <section class="panel"><div class="head"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Welcome to your workspace.</h1><div class="muted" id="status">Verifying your secure session…</div></div><div class="row"><button class="btn" id="logout">Log out ↗</button></div></div>
