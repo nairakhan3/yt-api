@@ -1,13 +1,17 @@
 """Customer sign-in using Firebase Authentication (Google, phone and GitHub)."""
+import hashlib
 import json
 import os
+import secrets
+from datetime import datetime, timezone
 
 import firebase_admin
 from fastapi import APIRouter, Depends, Header, HTTPException
+from pydantic import BaseModel, Field
 from firebase_admin import auth as firebase_auth, credentials
-from sqlmodel import Session
+from sqlmodel import Session, select
 
-from app.db import CustomerAccount, engine
+from app.db import CustomerAccount, CustomerAPIKey, engine
 from app.utils import utc_now
 
 router = APIRouter(prefix="/api/auth", tags=["customer-auth"])
@@ -72,3 +76,77 @@ def customer_me(user=Depends(_verified_user)):
         if account is None:
             raise HTTPException(status_code=404, detail="Customer account not found. Sign in again.")
         return {"display_name": account.display_name, "email": account.email, "provider": account.provider, "credits_remaining": account.credits_remaining}
+
+
+class CreateCustomerKeyPayload(BaseModel):
+    name: str = Field(default="SMART MUSIC BOT", min_length=1, max_length=80)
+
+
+@router.get("/keys")
+def list_customer_keys(user=Depends(_verified_user)):
+    """List keys belonging only to the signed-in customer."""
+    with Session(engine) as session:
+        rows = session.exec(
+            select(CustomerAPIKey)
+            .where(CustomerAPIKey.uid == user["uid"])
+            .order_by(CustomerAPIKey.id.desc())
+        ).all()
+        return {"keys": [
+            {
+                "id": row.id,
+                "name": row.name,
+                "prefix": row.prefix,
+                "created_at": row.created_at.isoformat(),
+                "revoked": row.revoked_at is not None,
+            }
+            for row in rows
+        ]}
+
+
+@router.post("/keys")
+def create_customer_key(payload: CreateCustomerKeyPayload, user=Depends(_verified_user)):
+    """Create a customer-owned key. The plaintext is returned only once."""
+    with Session(engine) as session:
+        account = session.get(CustomerAccount, user["uid"])
+        if account is None:
+            raise HTTPException(status_code=404, detail="Customer account not found. Sign in again.")
+        active = session.exec(
+            select(CustomerAPIKey).where(
+                CustomerAPIKey.uid == user["uid"],
+                CustomerAPIKey.revoked_at.is_(None),
+            )
+        ).all()
+        if len(active) >= 5:
+            raise HTTPException(status_code=409, detail="You can have up to 5 active API keys. Revoke one before creating another.")
+        raw_key = "sm_live_" + secrets.token_urlsafe(32)
+        prefix = raw_key[:16]
+        row = CustomerAPIKey(
+            uid=user["uid"],
+            name=payload.name.strip(),
+            prefix=prefix,
+            key_hash=hashlib.sha256(raw_key.encode()).hexdigest(),
+        )
+        session.add(row)
+        session.commit()
+        session.refresh(row)
+        return {
+            "id": row.id,
+            "name": row.name,
+            "api_key": raw_key,
+            "prefix": prefix,
+            "warning": "Copy this key now. It cannot be displayed again.",
+        }
+
+
+@router.delete("/keys/{key_id}")
+def revoke_customer_key(key_id: int, user=Depends(_verified_user)):
+    """Revoke a key only when it belongs to the signed-in customer."""
+    with Session(engine) as session:
+        row = session.get(CustomerAPIKey, key_id)
+        if row is None or row.uid != user["uid"]:
+            raise HTTPException(status_code=404, detail="API key not found.")
+        if row.revoked_at is None:
+            row.revoked_at = datetime.now(timezone.utc)
+            session.add(row)
+            session.commit()
+        return {"status": "revoked", "id": key_id}
