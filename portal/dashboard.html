@@ -293,6 +293,39 @@ footer{color:#d6e5fa!important}
 .dash-main .panel .tile b,.dash-main .panel .item b{color:#ffffff!important}
 .dash-main .panel .tile .muted,.dash-main .panel .item .muted{color:#d0def2!important}
 
+
+/* FINAL OVERRIDE: remove dark/black overlays so the profile photo stays visible */
+html,body{background:transparent!important;background-color:transparent!important}
+body{background-image:url("https://PurviBox.vercel.app/1798828443587.jpg")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;color:#fff!important}
+body::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;background:url("https://PurviBox.vercel.app/1798828443587.jpg") center/cover no-repeat!important;opacity:1!important;filter:none!important;pointer-events:none!important}
+body::after{display:none!important;content:none!important}
+.panel,.dash-sidebar,.dash-main>.panel,.wrap:not(:has(.dash-sidebar))>section.panel,
+.tile,.item,.credit,.dash-sidebar,.side-link,.side-bottom{
+ background:rgba(255,255,255,.055)!important;
+ background-image:none!important;
+ backdrop-filter:blur(2px)!important;
+ -webkit-backdrop-filter:blur(2px)!important;
+ box-shadow:0 0 12px rgba(0,229,255,.12)!important;
+}
+.panel{border-color:rgba(0,229,255,.42)!important}
+.tile,.item{border-color:rgba(180,80,255,.38)!important}
+body,.wrap,.dash-main,.top,footer{background-color:transparent!important}
+.dash-main .panel :is(h1,h2,h3,h4,p,div,span,b,strong,label,small,li,dt,dd,td,th),
+.wrap:not(:has(.dash-sidebar))>section.panel :is(h1,h2,h3,h4,p,div,span,b,strong,label,small,li,dt,dd,td,th){
+ color:transparent!important;
+ background:linear-gradient(90deg,#00e5ff,#a855f7,#ff38a8,#65ff9a,#00e5ff)!important;
+ background-size:300% 100%!important;
+ background-clip:text!important;-webkit-background-clip:text!important;
+ animation:smartAllTextRGB 7s linear infinite!important;
+ text-shadow:0 0 10px rgba(0,229,255,.18)!important;
+}
+.dash-main .panel a,.wrap:not(:has(.dash-sidebar))>section.panel a{color:#55eaff!important}
+.dash-main .panel :is(input,select,textarea),.wrap:not(:has(.dash-sidebar))>section.panel :is(input,select,textarea){
+ background:rgba(255,255,255,.09)!important;color:#fff!important;
+}
+.dash-main .panel :is(input,select,textarea)::placeholder{color:#d8eaff!important}
+@keyframes smartAllTextRGB{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 
