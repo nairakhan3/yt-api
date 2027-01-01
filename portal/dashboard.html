@@ -267,6 +267,11 @@ body{padding:0!important;background:#080b16!important}
   <div class="side-bottom">SMART MUSIC API<br><small>USER DEVELOPER CONSOLE</small></div>
 </aside>
 <div class="dash-main">
+<section class="panel" id="mykeys"><div class="eyebrow">MY API KEYS</div><h2>Create an API key</h2><p class="muted">Create a private key for your app or SMART MUSIC bot. The full key is shown only once. Keep it secret.</p>
+<form id="create" class="row"><input id="keyname" maxlength="80" value="SMART MUSIC BOT" aria-label="API key name" required><button class="btn primary" id="make" type="submit">＋ Generate API Key</button></form>
+<div id="newkey" class="item" hidden><b>Copy your new key now</b><p class="key" id="keyvalue"></p><div class="row"><button class="btn" id="copy">Copy key</button><span class="muted">It cannot be displayed again.</span></div></div><div class="status" id="message" role="status"></div>
+<div class="row" style="justify-content:space-between;margin-top:22px"><div><div class="eyebrow">YOUR KEYS</div><h2>Issued API keys</h2></div><button class="btn" id="refresh">Refresh</button></div><div id="keys" class="muted">Loading keys…</div></section>
+
 
 <section class="panel" id="overview"><div class="head"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Welcome to your workspace.</h1><div class="muted" id="status">Verifying your secure session…</div></div><div class="row"><button class="btn" id="logout">Log out ↗</button></div></div>
 <div class="credit"><div class="eyebrow">YOUR FREE STARTER PACK</div><div class="num" id="credits">—</div><h2 style="margin:7px 0 10px">FREE SONG DOWNLOADS</h2><div class="row" style="margin:12px 0"><span class="format">♫ Audio Downloads</span><span class="format">▶ Video Downloads</span></div><div class="muted">3,000 total one-time downloads shared across audio and video. Usage metering is not live yet, so availability is subject to activation.</div></div>
@@ -298,10 +303,7 @@ body{padding:0!important;background:#080b16!important}
   <p class="muted">Your dashboard uses verified sign-in sessions. Sign out when using a shared device.</p>
   <button class="btn danger" id="security-logout" type="button">Sign out of this account</button>
 </section>
-<section class="panel" id="mykeys"><div class="eyebrow">MY API KEYS</div><h2>Create an API key</h2><p class="muted">Create a private key for your app or SMART MUSIC bot. The full key is shown only once. Keep it secret.</p>
-<form id="create" class="row"><input id="keyname" maxlength="80" value="SMART MUSIC BOT" aria-label="API key name" required><button class="btn primary" id="make" type="submit">＋ Generate API Key</button></form>
-<div id="newkey" class="item" hidden><b>Copy your new key now</b><p class="key" id="keyvalue"></p><div class="row"><button class="btn" id="copy">Copy key</button><span class="muted">It cannot be displayed again.</span></div></div><div class="status" id="message" role="status"></div>
-<div class="row" style="justify-content:space-between;margin-top:22px"><div><div class="eyebrow">YOUR KEYS</div><h2>Issued API keys</h2></div><button class="btn" id="refresh">Refresh</button></div><div id="keys" class="muted">Loading keys…</div></section>
+
 </div>
 <footer>© 2027 SMART MUSIC API · SECURE DEVELOPER ACCESS<br><a href="https://t.me/+VpPYIq8Fvwg5MGQ0">SMART KI DUNIYA</a> · <a href="https://t.me/SMART_MUSIC_SUPPORT">Support</a> · <a href="https://t.me/naira_x_music_bot">Naira Music Bot</a> · <a href="https://t.me/SMART_OPll">Owner</a> · Powered by <a href="https://t.me/SMART_OPll" target="_blank" rel="noopener">@SMART_OPll</a></footer></main>
 <script type="module">
