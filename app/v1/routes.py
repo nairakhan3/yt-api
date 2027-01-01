@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import json
 import typing as t
 import uuid
@@ -36,6 +37,9 @@ from app.utils import (
     silence_websocket_exceptions,
 )
 from app.v1.utils import get_extracted_info
+from sqlmodel import Session, select
+from app.db import CustomerAPIKey, CustomerUsage, engine
+from app.utils import utc_now
 
 router = APIRouter(prefix="/v1")
 
@@ -459,12 +463,51 @@ def process_video_for_download(
 
 
 @router_exception_handler
+def _customer_uid_for_download(request: Request | WebSocket) -> str | None:
+    """Resolve an optional customer API key; unkeyed legacy calls remain unmetered."""
+    raw_key = request.headers.get("x-api-key", "")
+    if not raw_key:
+        authorization = request.headers.get("authorization", "")
+        if authorization.lower().startswith("bearer "):
+            raw_key = authorization[7:].strip()
+    if not raw_key:
+        return None
+    digest = hashlib.sha256(raw_key.encode()).hexdigest()
+    with Session(engine) as session:
+        key = session.exec(
+            select(CustomerAPIKey).where(
+                CustomerAPIKey.key_hash == digest,
+                CustomerAPIKey.revoked_at.is_(None),
+            )
+        ).first()
+        if key is None:
+            raise HTTPException(status_code=401, detail="Invalid or revoked customer API key.")
+        return key.uid
+
+
+def _record_customer_download(uid: str | None, payload: models.MediaDownloadProcessPayload):
+    if not uid:
+        return
+    with Session(engine) as session:
+        usage = session.get(CustomerUsage, uid)
+        if usage is None:
+            usage = CustomerUsage(uid=uid)
+        if payload.quality in audioQualities:
+            usage.audio_downloads += 1
+        else:
+            usage.video_downloads += 1
+        usage.updated_at = utc_now()
+        session.add(usage)
+        session.commit()
+
+
 def real_download_process(
     request: Request | WebSocket,
     payload: models.MediaDownloadProcessPayload,
     progress_hooks: list[t.Callable] = [],
     **kwargs,
 ) -> models.MediaDownloadResponse:
+    customer_uid = _customer_uid_for_download(request)
     extracted_info = get_extracted_info(yt=yt, url=payload.url)
     video_formats = yt.get_video_qualities_with_extension(
         extracted_info,
@@ -555,12 +598,14 @@ def real_download_process(
 
     filepath = Path(processed_info_dict["requested_downloads"][0]["filepath"])
 
-    return models.MediaDownloadResponse(
+    response = models.MediaDownloadResponse(
         is_success=True,
         filename=filepath.name,
         filesize=get_size_string(path.getsize(filepath)),
         link=get_absolute_link_to_static_file(filepath.name, request),
     )
+    _record_customer_download(customer_uid, payload)
+    return response
 
 
 @router.websocket("/download/ws", name="Process download (websocket)")
