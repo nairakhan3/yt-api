@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from firebase_admin import auth as firebase_auth, credentials
 from sqlmodel import Session, select
 
-from app.db import CustomerAccount, CustomerAPIKey, engine
+from app.db import CustomerAccount, CustomerAPIKey, CustomerUsage, engine
 from app.utils import utc_now
 
 router = APIRouter(prefix="/api/auth", tags=["customer-auth"])
@@ -80,6 +80,29 @@ def customer_me(user=Depends(_verified_user)):
 
 class CreateCustomerKeyPayload(BaseModel):
     name: str = Field(default="SMART MUSIC BOT", min_length=1, max_length=80)
+
+
+@router.get("/usage")
+def customer_usage(user=Depends(_verified_user)):
+    """Return persisted successful download counts for the signed-in customer."""
+    with Session(engine) as session:
+        account = session.get(CustomerAccount, user["uid"])
+        if account is None:
+            raise HTTPException(status_code=404, detail="Customer account not found. Sign in again.")
+        usage = session.get(CustomerUsage, user["uid"])
+        audio = usage.audio_downloads if usage else 0
+        video = usage.video_downloads if usage else 0
+        total = audio + video
+        allowance = 3000
+        return {
+            "metering_enabled": True,
+            "total_credits": allowance,
+            "audio_downloads": audio,
+            "video_downloads": video,
+            "used": total,
+            "remaining": max(allowance - total, 0),
+            "progress_percent": min(round(total * 100 / allowance, 1), 100),
+        }
 
 
 @router.get("/keys")
