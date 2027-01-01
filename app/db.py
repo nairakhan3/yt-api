@@ -46,6 +46,17 @@ class CustomerAccount(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=utc_now)
 
 
+class CustomerAPIKey(SQLModel, table=True):
+    """Customer-owned API key; only a SHA-256 digest is stored."""
+    id: int | None = Field(default=None, primary_key=True)
+    uid: str = Field(index=True, max_length=128)
+    name: str = Field(max_length=80)
+    prefix: str = Field(index=True, max_length=20)
+    key_hash: str = Field(index=True, max_length=64)
+    created_at: datetime = Field(default_factory=utc_now)
+    revoked_at: datetime | None = None
+
+
 def create_tables():
     SQLModel.metadata.create_all(bind=engine)
 
