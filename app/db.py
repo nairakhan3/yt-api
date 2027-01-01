@@ -41,7 +41,7 @@ class CustomerAccount(SQLModel, table=True):
     email: str | None = Field(default=None, index=True, max_length=320)
     display_name: str | None = Field(default=None, max_length=160)
     provider: str = Field(default="unknown", max_length=32)
-    credits_remaining: int = Field(default=3000, ge=0)
+    credits_remaining: int = Field(default=2000, ge=0)
     created_at: datetime = Field(default_factory=utc_now)
     updated_at: datetime = Field(default_factory=utc_now)
 
