@@ -251,9 +251,13 @@ body{padding:0!important;background:#080b16!important}
 @media(max-width:390px){.dash-main .grid{grid-template-columns:1fr}#mykeys #create #make{font-size:10px!important;padding:9px 8px!important}#mykeys #create #keyname{font-size:11px!important;padding:9px 7px!important}}
 
 /* Owner photo background with a soft dark veil for readable dashboard content */
-body{position:relative;isolation:isolate;background:#080b16!important}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("https://PurviBox.vercel.app/1798828443587.jpg") center center/cover no-repeat;opacity:1;filter:saturate(1.12)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:transparent}
+html,body{background:transparent!important}
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:url("https://PurviBox.vercel.app/1798828443587.jpg");background-position:center center;background-size:cover;background-repeat:no-repeat;opacity:1;filter:none;pointer-events:none}
+body::after{content:none!important}
+.wrap{position:relative;z-index:1}
+.dash-sidebar{background:rgba(12,19,34,.62)!important;backdrop-filter:blur(5px)}
+.dash-main>.panel{background:rgba(13,20,36,.60)!important;backdrop-filter:blur(4px)}
 
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
