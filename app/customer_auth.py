@@ -57,7 +57,7 @@ def create_customer_session(user=Depends(_verified_user)):
     with Session(engine) as session:
         account = session.get(CustomerAccount, uid)
         if account is None:
-            account = CustomerAccount(uid=uid, email=user.get("email"), display_name=user.get("name") or user.get("email") or "SMART BOY API User", provider=provider, credits_remaining=3000)
+            account = CustomerAccount(uid=uid, email=user.get("email"), display_name=user.get("name") or user.get("email") or "SMART BOY API User", provider=provider, credits_remaining=2000)
             session.add(account)
         else:
             account.email = user.get("email") or account.email
@@ -93,14 +93,14 @@ def customer_usage(user=Depends(_verified_user)):
         audio = usage.audio_downloads if usage else 0
         video = usage.video_downloads if usage else 0
         total = audio + video
-        allowance = 3000
+        allowance = account.credits_remaining + total
         return {
             "metering_enabled": True,
             "total_credits": allowance,
             "audio_downloads": audio,
             "video_downloads": video,
             "used": total,
-            "remaining": max(allowance - total, 0),
+            "remaining": account.credits_remaining,
             "progress_percent": min(round(total * 100 / allowance, 1), 100),
         }
 
