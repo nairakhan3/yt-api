@@ -28,6 +28,7 @@ project_details = pyproject_dot_toml_details["project"]
 from app.v1 import v1_router  # noqa: E402
 from app.owner import router as owner_router  # noqa: E402
 from app.customer_auth import router as customer_auth_router  # noqa: E402
+from app.payments import router as payments_router  # noqa: E402
 
 
 @asynccontextmanager
@@ -64,6 +65,7 @@ app = FastAPI(
 app.include_router(v1_router, prefix="/api", tags=["v1"])
 app.include_router(owner_router)
 app.include_router(customer_auth_router)
+app.include_router(payments_router)
 
 if not loaded_config.static_server_url:
     app.mount("/static", WSGIMiddleware(static_app, workers=50))
