@@ -398,6 +398,27 @@ body::after{display:none!important;content:none!important}
  .wrap:has(#overview)>footer{grid-column:2!important;width:620px!important}
 }
 
+
+/* FAST RGB MOTION — force animation even when device accessibility requests reduced motion */
+@keyframes smartFastRGB{0%{background-position:0% 50%;filter:hue-rotate(0deg)}50%{background-position:150% 50%;filter:hue-rotate(150deg)}100%{background-position:300% 50%;filter:hue-rotate(360deg)}}
+@keyframes smartFastGlow{0%,100%{border-color:#00e5ff;box-shadow:0 0 8px #00e5ff55}33%{border-color:#b44cff;box-shadow:0 0 15px #b44cff66}66%{border-color:#ff36a8;box-shadow:0 0 15px #ff36a866}}
+.wrap:has(#overview) .panel :is(h1,h2,h3,h4,p,b,strong,label,small,li,dt,dd,th,td,.eyebrow,.brand,.tag,.muted,.num,.key,.status),
+.wrap:has(#overview) .dash-sidebar :is(a,span,div,small),
+.wrap:has(#overview)>footer{
+ color:transparent!important;
+ background-image:linear-gradient(90deg,#00e5ff,#b56cff,#ff36a8,#8dff9b,#00e5ff)!important;
+ background-size:300% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;
+ animation:smartFastRGB 1.8s linear infinite!important;animation-play-state:running!important
+}
+.wrap:has(#overview) .btn,.wrap:has(#overview) .side-link.active{
+ background-image:linear-gradient(100deg,#e52bff,#5a55ff,#00cfff,#ff3f9d)!important;
+ background-size:300% 100%!important;animation:smartFastRGB 1.5s linear infinite!important;animation-play-state:running!important
+}
+.wrap:has(#overview) .panel,.wrap:has(#overview) .dash-sidebar{animation:smartFastGlow 2.4s linear infinite!important}
+@media(prefers-reduced-motion:reduce){
+ .wrap:has(#overview) *{animation-duration:1.8s!important;animation-iteration-count:infinite!important;animation-play-state:running!important;transition-duration:.2s!important}
+}
+
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 
