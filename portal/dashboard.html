@@ -86,52 +86,52 @@ body{padding:0!important;background:#080b16!important}
   .wrap:not(:has(.dash-sidebar)) .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 
-/* Customer dashboard: compact single-row workspace */
+/* Customer dashboard: one tight horizontal row, no oversized blank gaps */
 @media(min-width:0px){
   .wrap:not(:has(.dash-sidebar)){
     display:grid!important;
-    grid-template-columns:repeat(6,minmax(320px,360px))!important;
-    grid-template-rows:82px minmax(560px,auto) auto!important;
+    grid-template-columns:repeat(6,320px)!important;
+    grid-template-rows:78px auto auto!important;
     grid-auto-flow:row!important;
-    gap:14px!important;
+    gap:6px!important;
     width:max-content!important;
     min-width:100%!important;
     max-width:none!important;
-    padding:0 16px 18px!important;
+    padding:0 8px 12px!important;
     margin:0!important;
-    align-items:stretch!important;
+    align-items:start!important;
   }
   .wrap:not(:has(.dash-sidebar))>.top{
     grid-column:1/-1!important;grid-row:1!important;
-    height:82px!important;min-height:82px!important;
-    margin:0!important;gap:14px!important;flex-wrap:nowrap!important;
+    height:78px!important;min-height:78px!important;
+    margin:0!important;gap:10px!important;flex-wrap:nowrap!important;
     white-space:nowrap!important;
   }
   .wrap:not(:has(.dash-sidebar))>.top>nav{margin-left:auto!important;flex-wrap:nowrap!important}
-  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature{margin:0 12px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature{margin:0 8px!important}
   .wrap:not(:has(.dash-sidebar))>.panel{
     grid-row:2!important;grid-column:auto!important;
-    width:360px!important;min-width:320px!important;height:fit-content!important;
-    min-height:560px!important;margin:0!important;padding:18px!important;
+    width:320px!important;min-width:320px!important;height:fit-content!important;
+    min-height:0!important;margin:0!important;padding:14px!important;
     overflow:hidden!important;
   }
   .wrap:not(:has(.dash-sidebar))>.panel:first-of-type{grid-column:auto!important}
-  .wrap:not(:has(.dash-sidebar))>.panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
-  .wrap:not(:has(.dash-sidebar))>.panel .tile{padding:12px!important}
-  .wrap:not(:has(.dash-sidebar))>footer{grid-column:1/-1!important;grid-row:3!important;width:100%!important;margin:8px 0!important}
+  .wrap:not(:has(.dash-sidebar))>.panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel .tile{padding:10px!important}
+  .wrap:not(:has(.dash-sidebar))>footer{grid-column:1/-1!important;grid-row:3!important;width:100%!important;margin:6px 0!important}
 }
 @media(max-width:640px){
   body{overflow-x:auto!important}
-  .wrap:not(:has(.dash-sidebar)){padding:0 12px 16px!important;grid-template-columns:repeat(6,340px)!important;grid-template-rows:78px minmax(520px,auto) auto!important;gap:10px!important}
-  .wrap:not(:has(.dash-sidebar))>.top{height:78px!important;min-height:78px!important;padding:0 4px!important;gap:10px!important}
+  .wrap:not(:has(.dash-sidebar)){padding:0 6px 10px!important;grid-template-columns:repeat(6,300px)!important;grid-template-rows:72px auto auto!important;gap:5px!important}
+  .wrap:not(:has(.dash-sidebar))>.top{height:72px!important;min-height:72px!important;padding:0 3px!important;gap:7px!important}
   .wrap:not(:has(.dash-sidebar))>.top .brand{font-size:11px!important}
   .wrap:not(:has(.dash-sidebar))>.top .tag{font-size:8px!important}
-  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature{gap:7px!important;padding:4px 9px 4px 5px!important}
-  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature img{width:48px!important;height:48px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature{gap:6px!important;padding:3px 7px 3px 4px!important}
+  .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature img{width:44px!important;height:44px!important}
   .wrap:not(:has(.dash-sidebar))>.top .smartboy-signature span{font-size:10px!important}
-  .wrap:not(:has(.dash-sidebar))>.top .btn{padding:8px 10px!important;font-size:11px!important}
-  .wrap:not(:has(.dash-sidebar))>.panel{width:340px!important;min-width:340px!important;min-height:520px!important;padding:15px!important}
-  .wrap:not(:has(.dash-sidebar))>.panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .wrap:not(:has(.dash-sidebar))>.top .btn{padding:7px 8px!important;font-size:10px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel{width:300px!important;min-width:300px!important;min-height:0!important;padding:12px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
 }
 
 /* SMART BOY animated owner signature */
