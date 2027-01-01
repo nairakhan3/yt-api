@@ -249,6 +249,12 @@ body{padding:0!important;background:#080b16!important}
 @media(max-width:1050px){.wrap{grid-template-columns:205px minmax(0,1fr)!important;padding:0 14px 18px!important;column-gap:14px!important}.dash-main{grid-template-columns:minmax(0,1fr)}.dash-main>.panel,.dash-main>#overview,.dash-main>#telegram-links,.dash-main>#mykeys,.dash-main>#notifications,.dash-main>#account-settings,.dash-main>#security{grid-column:1}.dash-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.wrap{display:flex!important;flex-direction:column!important;padding:0 10px 16px!important;gap:12px!important}.wrap>.top{height:auto;min-height:68px;padding:12px 4px}.dash-sidebar{position:static;min-height:0;width:100%;display:flex;flex-direction:row;flex-wrap:wrap;padding:9px;gap:5px}.side-label,.side-bottom{display:none}.side-link{padding:8px 9px;font-size:11px}.dash-main{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.dash-main>.panel,.dash-main>#overview,.dash-main>#telegram-links,.dash-main>#mykeys,.dash-main>#notifications,.dash-main>#account-settings,.dash-main>#security{grid-column:1;padding:16px}.dash-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap>footer{width:100%;margin:8px 0}}
 @media(max-width:390px){.dash-main .grid{grid-template-columns:1fr}#mykeys #create #make{font-size:10px!important;padding:9px 8px!important}#mykeys #create #keyname{font-size:11px!important;padding:9px 7px!important}}
+
+/* Owner photo background with a soft dark veil for readable dashboard content */
+body{position:relative;isolation:isolate;background:#080b16!important}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("https://PurviBox.vercel.app/1798828443587.jpg") center center/cover no-repeat;opacity:.48;filter:saturate(1.12)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,rgba(5,9,20,.72),rgba(7,10,24,.58) 48%,rgba(12,7,25,.72))}
+
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 
