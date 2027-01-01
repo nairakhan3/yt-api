@@ -40,6 +40,7 @@ from app.v1.utils import get_extracted_info
 from sqlmodel import Session, select
 from sqlalchemy import update
 from app.db import CustomerAccount, CustomerAPIKey, CustomerUsage, engine
+from app.owner import OwnerAPIKey
 from app.utils import utc_now
 
 router = APIRouter(prefix="/v1")
@@ -474,6 +475,19 @@ def _customer_uid_for_download(request: Request | WebSocket) -> str | None:
     if not raw_key:
         return None
     digest = hashlib.sha256(raw_key.encode()).hexdigest()
+    # Owner API keys (sb_live_...) bypass customer credit metering, but must
+    # still be valid and not revoked. Customer keys remain metered below.
+    if raw_key.startswith("sb_live_"):
+        with Session(engine) as session:
+            owner_key = session.exec(
+                select(OwnerAPIKey).where(
+                    OwnerAPIKey.key_hash == digest,
+                    OwnerAPIKey.revoked_at.is_(None),
+                )
+            ).first()
+        if owner_key is None:
+            raise HTTPException(status_code=401, detail="Invalid or revoked owner API key.")
+        return None
     with Session(engine) as session:
         key = session.exec(
             select(CustomerAPIKey).where(
