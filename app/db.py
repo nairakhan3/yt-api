@@ -46,6 +46,14 @@ class CustomerAccount(SQLModel, table=True):
     updated_at: datetime = Field(default_factory=utc_now)
 
 
+class CustomerUsage(SQLModel, table=True):
+    """Successful audio/video downloads made with a customer's API key."""
+    uid: str = Field(primary_key=True, max_length=128)
+    audio_downloads: int = Field(default=0, ge=0)
+    video_downloads: int = Field(default=0, ge=0)
+    updated_at: datetime = Field(default_factory=utc_now)
+
+
 class CustomerAPIKey(SQLModel, table=True):
     """Customer-owned API key; only a SHA-256 digest is stored."""
     id: int | None = Field(default=None, primary_key=True)
