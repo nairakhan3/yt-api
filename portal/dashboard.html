@@ -75,6 +75,16 @@ body{padding:0!important;background:#080b16!important}
 @media(max-width:900px){.wrap{grid-template-columns:200px minmax(0,1fr)!important;padding:0 14px 18px!important;column-gap:14px!important}.dash-main{grid-template-columns:minmax(0,1fr)}.dash-main>.panel,.dash-main>#owner-home,.dash-main>#owner-key-panel,.dash-main>#owner-plan-panel,.dash-main>#telegram-links,.dash-main>#owner-docs{grid-column:1}.dash-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.wrap{display:flex!important;flex-direction:column!important;padding:0 10px 16px!important;gap:12px!important}.wrap>.top{height:auto;min-height:68px;padding:12px 4px}.dash-sidebar{position:static;min-height:0;width:100%;display:flex;flex-direction:row;flex-wrap:wrap;padding:9px;gap:6px}.side-label,.side-bottom{display:none}.side-link{padding:9px 10px;font-size:11px}.dash-main{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.dash-main>.panel,.dash-main>#owner-home,.dash-main>#owner-key-panel,.dash-main>#owner-plan-panel,.dash-main>#telegram-links,.dash-main>#owner-docs{grid-column:1;padding:16px}.dash-main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap>footer{width:100%;margin:8px 0}}
 @media(max-width:400px){.dash-main .grid{grid-template-columns:1fr}}
+
+/* Mobile: preserve the desktop-wide customer dashboard; swipe horizontally */
+@media(max-width:640px){
+  body{overflow-x:auto!important}
+  .wrap:not(:has(.dash-sidebar)){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:14px!important;width:1100px!important;min-width:1100px!important;max-width:none!important;padding:0 18px 20px!important;margin:0!important}
+  .wrap:not(:has(.dash-sidebar))>.top,.wrap:not(:has(.dash-sidebar))>footer{grid-column:1/-1!important}
+  .wrap:not(:has(.dash-sidebar))>.panel{grid-column:auto!important;margin:0!important;padding:22px!important}
+  .wrap:not(:has(.dash-sidebar))>.panel:first-of-type{grid-column:1/-1!important}
+  .wrap:not(:has(.dash-sidebar)) .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#plan"><span class="navicon">♛</span> My Plan</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 <section class="panel"><div class="head"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Welcome to your workspace.</h1><div class="muted" id="status">Verifying your secure session…</div></div><div class="row"><a class="btn premium" href="#plan">👑 MY PLAN</a><button class="btn" id="logout">Log out ↗</button></div></div>
