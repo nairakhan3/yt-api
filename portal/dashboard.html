@@ -41,8 +41,10 @@ async function loadKeys(){try{const d=await api('/api/auth/keys');$('keys').repl
 async function boot(user){currentUser=user;try{await api('/api/auth/session',{method:'POST',body:JSON.stringify({})});const d=await api('/api/auth/me');$('identity').textContent=d.display_name||d.email||'Customer';$('provider').textContent='Signed in with '+d.provider;$('credits').textContent=Number(d.credits_remaining).toLocaleString('en-IN');$('status').textContent='Secure session verified.';await loadKeys()}catch(e){$('status').textContent=e.message}}
 
 async function generateCustomerKey(){const b=$('make');if(b.disabled)return;const name=$('keyname').value.trim();if(!name){$('message').textContent='Please enter an API key name.';$('keyname').focus();return}b.disabled=true;$('message').textContent='Generating…';try{const d=await api('/api/auth/keys',{method:'POST',body:JSON.stringify({name})});latestKey=d.api_key;$('keyvalue').textContent=latestKey;$('newkey').hidden=false;$('message').textContent='API key created. Copy and store it safely.';await loadKeys()}catch(err){$('message').textContent=err.message}finally{b.disabled=false}}
-$('create').addEventListener('submit',async e=>{e.preventDefault();await generateCustomerKey()});
-$('make').type='submit';
+const createForm=$('create');const makeButton=$('make');
+createForm.addEventListener('submit',e=>e.preventDefault());
+makeButton.type='button';
+makeButton.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();await generateCustomerKey()});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(latestKey);$('message').textContent='Key copied.'}catch(e){$('message').textContent='Copy failed. Select and copy the key manually.'}};
 $('refresh').onclick=loadKeys;$('logout').onclick=async()=>{if(auth)await signOut(auth);location.href='/login.html'};
 </script></body></html>
