@@ -204,6 +204,24 @@ body{padding:0!important;background:#080b16!important}
  .wrap:not(:has(.dash-sidebar))>section.panel .grid{gap:6px!important}
  .wrap:not(:has(.dash-sidebar))>section.panel .tile{padding:9px!important}
 }
+
+/* Keep customer API-key generator on one single line */
+.wrap:not(:has(.dash-sidebar))>#mykeys #create{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important;
+}
+.wrap:not(:has(.dash-sidebar))>#mykeys #create #keyname{
+ flex:1 1 0!important;width:1%!important;min-width:0!important;max-width:none!important;
+}
+.wrap:not(:has(.dash-sidebar))>#mykeys #create #make{
+ flex:0 0 auto!important;white-space:nowrap!important;padding:10px 11px!important;
+ font-size:11px!important;
+}
+@media(max-width:640px){
+ .wrap:not(:has(.dash-sidebar))>#mykeys #create{gap:5px!important}
+ .wrap:not(:has(.dash-sidebar))>#mykeys #create #keyname{font-size:11px!important;padding:9px 7px!important}
+ .wrap:not(:has(.dash-sidebar))>#mykeys #create #make{font-size:10px!important;padding:9px 8px!important}
+}
 \n</style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 <section class="panel"><div class="head"><div><div class="eyebrow">ACCOUNT OVERVIEW</div><h1>Welcome to your workspace.</h1><div class="muted" id="status">Verifying your secure session…</div></div><div class="row"><button class="btn" id="logout">Log out ↗</button></div></div>
