@@ -259,6 +259,26 @@ body::after{content:none!important}
 .dash-sidebar{background:rgba(12,19,34,.62)!important;backdrop-filter:blur(5px)}
 .dash-main>.panel{background:rgba(13,20,36,.60)!important;backdrop-filter:blur(4px)}
 
+
+/* Final readability pass: remove black/dark text from dashboard surfaces */
+body,.wrap,.dash-main,.dash-sidebar{color:#f7fbff!important}
+.wrap:not(:has(.dash-sidebar))>section.panel,
+.dash-main>.panel{color:#f7fbff!important}
+.wrap:not(:has(.dash-sidebar))>section.panel :is(h1,h2,h3,h4,p,div,span,b,strong,label,small,li,dt,dd,td,th),
+.dash-main>.panel :is(h1,h2,h3,h4,p,div,span,b,strong,label,small,li,dt,dd,td,th){
+  color:#f1f7ff!important;
+}
+.wrap:not(:has(.dash-sidebar))>section.panel :is(.eyebrow,.brand,.key,.num),
+.dash-main>.panel :is(.eyebrow,.brand,.key,.num){color:#65edff!important}
+.wrap:not(:has(.dash-sidebar))>section.panel :is(.muted,.tag),
+.dash-main>.panel :is(.muted,.tag){color:#c4d4ec!important}
+.wrap:not(:has(.dash-sidebar))>section.panel a,
+.dash-main>.panel a{color:#7cecff!important}
+.wrap:not(:has(.dash-sidebar))>section.panel .btn,
+.dash-main>.panel .btn{color:#fff!important}
+.dash-sidebar .side-label,.dash-sidebar .side-link,.dash-sidebar .side-bottom{color:#e4efff!important}
+footer{color:#d6e5fa!important}
+
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">SMART MUSIC API</div><div class="tag">USER DEVELOPER CONSOLE</div></div><div class="smartboy-signature"><img src="https://PurviBox.vercel.app/1798828443587.jpg" alt="SMART BOY profile" referrerpolicy="no-referrer"><span>SMART BOY</span></div><nav class="row"><a class="btn navlink" href="#usage"><span class="navicon">▥</span> Usage</a><a class="btn navlink" href="#support"><span class="navicon telegram">➤</span> Support</a></nav></header>
 
