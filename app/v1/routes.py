@@ -38,7 +38,7 @@ from app.utils import (
     sanitize_filename,
     silence_websocket_exceptions,
 )
-from app.v1.utils import get_extracted_info
+from app.v1.utils import get_extracted_info, refresh_extracted_info
 from sqlmodel import Session, select
 from sqlalchemy import update
 from app.db import CustomerAccount, CustomerAPIKey, CustomerUsage, engine
@@ -240,7 +240,21 @@ _download_jobs: dict[str, dict] = {}
 def _run_download_job(task_id: str, request: Request, payload: models.MediaDownloadProcessPayload, x_lang: str | None):
     _download_jobs[task_id]["status"] = "processing"
     try:
-        result = process_video_for_download(request, payload, x_lang)
+        try:
+            result = process_video_for_download(request, payload, x_lang)
+        except Exception as first_exc:
+            error_text = str(getattr(first_exc, "detail", first_exc))
+            # YouTube media URLs are signed and can expire while cached metadata
+            # is still valid. On a transfer 403, refresh extraction once and retry.
+            if "403" not in error_text or "download video data" not in error_text.lower():
+                raise
+            logger.warning(
+                "Async job %s received YouTube 403; refreshing metadata and retrying once",
+                task_id,
+            )
+            refresh_extracted_info(yt=yt, url=payload.url)
+            result = process_video_for_download(request, payload, x_lang)
+
         _download_jobs[task_id].update({
             "status": "completed",
             "result": result.model_dump(),
