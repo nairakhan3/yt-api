@@ -698,21 +698,22 @@ def _real_download_process_inner(
 
     # Keep media delivered to lightweight Telegram clients below 50 MiB.
     # Re-encode only oversized files; smaller downloads remain untouched.
-    max_media_bytes = 50 * 1024 * 1024
+    max_media_bytes = 50_000_000
     if filepath.is_file() and filepath.stat().st_size > max_media_bytes:
         is_audio = payload.quality in audioQualities or payload.quality == "bestaudio"
         duration = max(float(getattr(extracted_info, "duration", 0) or 0), 1.0)
         if is_audio:
             compressed_path = filepath.with_name(f"{filepath.stem}.compressed.mp3")
+            audio_bps = min(128_000, max(32_000, int((49_000_000 * 8) / duration)))
             command = [
                 "ffmpeg", "-y", "-i", str(filepath),
-                "-vn", "-c:a", "libmp3lame", "-b:a", "128k",
-                "-fs", str(max_media_bytes), str(compressed_path),
+                "-vn", "-c:a", "libmp3lame", "-b:a", str(audio_bps),
+                str(compressed_path),
             ]
             subprocess.run(command, check=True, capture_output=True, timeout=600)
         else:
             compressed_path = filepath.with_name(f"{filepath.stem}.compressed.mp4")
-            target_total_bps = int((49 * 1024 * 1024 * 8) / duration)
+            target_total_bps = int((49_000_000 * 8) / duration)
             audio_bps = 96_000
             video_bps = max(100_000, target_total_bps - audio_bps)
             for attempt in range(5):
@@ -744,9 +745,11 @@ def _real_download_process_inner(
                 detail="Media could not be compressed below the 50 MiB limit.",
             )
         filepath.unlink(missing_ok=True)
+        if is_audio:
+            filepath = filepath.with_suffix(".mp3")
         compressed_path.replace(filepath)
         logger.info(
-            "Compressed oversized %s to %.2f MiB (limit 50 MiB)",
+            "Compressed oversized %s to %.2f MB (limit 50 MB)",
             "audio" if is_audio else "video",
             filepath.stat().st_size / (1024 * 1024),
         )
