@@ -576,6 +576,15 @@ def _real_download_process_inner(
         ),
     )
     target_format = video_formats.get(payload.quality)
+    # Requested resolutions are not available on every YouTube video. Fall
+    # back to the best compatible video format instead of raising a 500.
+    if payload.quality in videoQualities and target_format is None:
+        target_format = video_formats.get("best")
+        if target_format is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="No compatible video format is available for this video.",
+            )
     id_placeholder = ", %(id)s" if loaded_config.append_id_in_filename else ""
 
     ytdl_opts = {
