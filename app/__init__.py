@@ -29,6 +29,7 @@ from app.v1 import v1_router  # noqa: E402
 from app.owner import router as owner_router  # noqa: E402
 from app.customer_auth import router as customer_auth_router  # noqa: E402
 from app.payments import router as payments_router  # noqa: E402
+from app.legacy_compat import router as legacy_compat_router  # noqa: E402
 
 
 @asynccontextmanager
@@ -63,6 +64,7 @@ app = FastAPI(
 )
 
 app.include_router(v1_router, prefix="/api", tags=["v1"])
+app.include_router(legacy_compat_router)
 app.include_router(owner_router)
 app.include_router(customer_auth_router)
 app.include_router(payments_router)
