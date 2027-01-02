@@ -50,12 +50,15 @@ yt_params = loaded_config.ytdlp_params.copy()
 # example 720p). Playlist entries often have different available formats.
 yt_params.pop("format", None)
 
-# Cookie-free YouTube client fallback: web_safari exposes HLS formats that
-# currently do not require a GVS PO Token, while android_vr can expose
-# additional direct formats without account cookies. Availability varies
-# by video and YouTube may still block datacenter IPs.
+# Use browser-compatible clients when account cookies are configured.
+# The cookie-free clients below do not reliably use logged-in browser cookies.
 youtube_args = yt_params.setdefault("extractor_args", {}).setdefault("youtube", {})
-youtube_args["player_client"] = ["web_safari", "android_vr"]
+if loaded_config.cookiefile:
+    youtube_args["player_client"] = ["web", "default"]
+else:
+    # Cookie-free fallback: web_safari can expose HLS formats without a GVS
+    # PO Token, while android_vr can expose additional direct formats.
+    youtube_args["player_client"] = ["web_safari", "android_vr"]
 
 # Use the bgutil script provider to generate YouTube PO tokens without cookies.
 # The provider script is built into the Railway image by nixpacks.toml.
