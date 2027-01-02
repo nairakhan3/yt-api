@@ -57,6 +57,13 @@ yt_params.pop("format", None)
 youtube_args = yt_params.setdefault("extractor_args", {}).setdefault("youtube", {})
 youtube_args["player_client"] = ["web_safari", "android_vr"]
 
+# Use the bgutil script provider to generate YouTube PO tokens without cookies.
+# The provider script is built into the Railway image by nixpacks.toml.
+pot_script_args = yt_params.setdefault("extractor_args", {}).setdefault(
+    "youtubepot-bgutilscript", {}
+)
+pot_script_args["server_home"] = "/opt/bgutil-ytdlp-pot-provider/server"
+
 yt_params.update({
     "paths": {"home": DOWNLOAD_DIR.as_posix(), "temp": TEMP_DIR.as_posix()}
 })
