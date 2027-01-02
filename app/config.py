@@ -1,5 +1,6 @@
 import base64
 import os
+import logging
 import tomllib
 from pathlib import Path
 
@@ -35,8 +36,36 @@ if cookies_b64:
         if not cookies_bytes:
             raise ValueError("decoded cookie file is empty")
         cookies_path = Path("/tmp/youtube-cookies.txt")
-        cookies_path.write_bytes(cookies_bytes)
+        # Normalize exported Netscape cookies without ever logging values.
+        cookie_text = cookies_bytes.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+        cookie_lines = [line for line in cookie_text.splitlines() if line.strip()]
+        cookie_rows = []
+        for line in cookie_lines:
+            if line.startswith("#") and not line.startswith("#HttpOnly_"):
+                continue
+            fields = line.split("\t")
+            if len(fields) >= 7:
+                cookie_rows.append(fields)
+        if not cookie_rows:
+            raise ValueError("decoded file contains no Netscape-format cookie records")
+        if not any(line.startswith("# Netscape HTTP Cookie File") for line in cookie_lines):
+            cookie_text = "# Netscape HTTP Cookie File\n" + cookie_text.lstrip()
+        cookies_path = Path("/tmp/youtube-cookies.txt")
+        cookies_path.write_text(cookie_text, encoding="utf-8", newline="\n")
         cookies_path.chmod(0o600)
+        domains = {row[0].lower().lstrip(".") for row in cookie_rows}
+        names = {row[5] for row in cookie_rows}
+        auth_names = {
+            "SAPISID", "__Secure-1PSID", "__Secure-3PSID",
+            "SID", "HSID", "SSID", "APISID", "LOGIN_INFO",
+        }
+        logging.getLogger("uvicorn").info(
+            "YouTube cookie file loaded: %d Netscape records; youtube_domain=%s; google_domain=%s; auth_cookie_name_present=%s",
+            len(cookie_rows),
+            any(domain == "youtube.com" or domain.endswith(".youtube.com") for domain in domains),
+            any(domain == "google.com" or domain.endswith(".google.com") for domain in domains),
+            bool(names & auth_names),
+        )
         config_values["cookiefile"] = str(cookies_path)
     except (ValueError, OSError) as exc:
         raise RuntimeError(
