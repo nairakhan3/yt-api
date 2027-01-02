@@ -10,3 +10,4 @@ requests>=2.31.0
 sqlmodel==0.0.27
 yt-dlp-bonus>=0.2.8
 yt-dlp[default]>=2026.11.23
+bgutil-ytdlp-pot-provider==2.0.2
