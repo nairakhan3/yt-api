@@ -54,12 +54,11 @@ yt_params.pop("format", None)
 # The cookie-free clients below do not reliably use logged-in browser cookies.
 youtube_args = yt_params.setdefault("extractor_args", {}).setdefault("youtube", {})
 if loaded_config.cookiefile:
-    # The web client can return SABR/storyboard-only formats on hosted IPs.
-    # Safari exposes pre-merged HLS media formats and supports browser cookies.
-    youtube_args["player_client"] = ["web_safari"]
+    # Use clients known to expose media formats with the bgutil PO-token provider.
+    youtube_args["player_client"] = ["mweb", "tv", "web_safari"]
 else:
-    # Use the Safari HLS client when no authenticated browser session is set.
-    youtube_args["player_client"] = ["web_safari"]
+    # Keep multiple supported clients available for hosted IP extraction.
+    youtube_args["player_client"] = ["mweb", "tv", "web_safari"]
 
 # Use the bgutil script provider to generate YouTube PO tokens without cookies.
 # The provider script is built into the Railway image by nixpacks.toml.
