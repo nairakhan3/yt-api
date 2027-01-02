@@ -19,21 +19,22 @@ router = APIRouter()
 def legacy_search(q: str = Query(..., min_length=1, max_length=200),
                   limit: int = Query(1, ge=1, le=5)):
     videos = search_videos_by_key(query=" ".join(q.split()), limit=limit)
-    return {
-        "results": [
-            {
-                "id": item["id"],
-                "title": item.get("title") or "YouTube",
-                "duration": item.get("duration"),
-                "link": f"https://www.youtube.com/watch?v={item['id']}",
-                "thumbnails": [
-                    {"url": f"https://i.ytimg.com/vi/{item['id']}/hqdefault.jpg"}
-                ],
-                "channel": {"name": "YouTube"},
-            }
-            for item in videos if item.get("id")
-        ]
-    }
+    # Keep both response keys: the public v1 API uses "results", while
+    # older NAIRA-X-MUSIC clients read "result".
+    items = [
+        {
+            "id": item["id"],
+            "title": item.get("title") or "YouTube",
+            "duration": item.get("duration"),
+            "link": f"https://www.youtube.com/watch?v={item['id']}",
+            "thumbnails": [
+                {"url": f"https://i.ytimg.com/vi/{item['id']}/hqdefault.jpg"}
+            ],
+            "channel": {"name": "YouTube"},
+        }
+        for item in videos if item.get("id")
+    ]
+    return {"result": items, "results": items}
 
 
 @router.get("/stream", include_in_schema=False)
