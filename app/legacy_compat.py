@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
+from starlette.datastructures import Headers
 
 from app.v1.models import MediaDownloadProcessPayload
 from app.v1.routes import real_download_process, search_videos_by_key, yt
@@ -83,10 +84,16 @@ def legacy_download(
     """Download through the existing downloader and redirect to the media file."""
     # The old bot's ARTISTBOTS_KEY belongs to a different API provider. This
     # compatibility endpoint is intentionally public like the existing v1 API.
-    request.scope["headers"] = [
+    # Update both the ASGI scope and Starlette's cached Headers object. Merely
+    # changing scope["headers"] is insufficient if middleware/FastAPI already
+    # materialized request.headers before this endpoint is entered.
+    filtered_headers = [
         (key, value) for key, value in request.scope.get("headers", [])
         if key.lower() not in (b"x-api-key", b"authorization")
     ]
+    request.scope["headers"] = filtered_headers
+    request._headers = Headers(raw=filtered_headers)
+
     payload = MediaDownloadProcessPayload(
         url=url,
         quality="bestaudio" if type == "audio" else "best",
