@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import json
+import subprocess
 import typing as t
 import uuid
 from urllib.parse import parse_qs, urlparse
@@ -694,6 +695,61 @@ def _real_download_process_inner(
             )
 
     filepath = Path(processed_info_dict["requested_downloads"][0]["filepath"])
+
+    # Keep media delivered to lightweight Telegram clients below 50 MiB.
+    # Re-encode only oversized files; smaller downloads remain untouched.
+    max_media_bytes = 50 * 1024 * 1024
+    if filepath.is_file() and filepath.stat().st_size > max_media_bytes:
+        is_audio = payload.quality in audioQualities or payload.quality == "bestaudio"
+        duration = max(float(getattr(extracted_info, "duration", 0) or 0), 1.0)
+        if is_audio:
+            compressed_path = filepath.with_name(f"{filepath.stem}.compressed.mp3")
+            command = [
+                "ffmpeg", "-y", "-i", str(filepath),
+                "-vn", "-c:a", "libmp3lame", "-b:a", "128k",
+                "-fs", str(max_media_bytes), str(compressed_path),
+            ]
+            subprocess.run(command, check=True, capture_output=True, timeout=600)
+        else:
+            compressed_path = filepath.with_name(f"{filepath.stem}.compressed.mp4")
+            target_total_bps = int((49 * 1024 * 1024 * 8) / duration)
+            audio_bps = 96_000
+            video_bps = max(100_000, target_total_bps - audio_bps)
+            for attempt in range(5):
+                if compressed_path.exists():
+                    compressed_path.unlink()
+                command = [
+                    "ffmpeg", "-y", "-i", str(filepath),
+                    "-map", "0:v:0", "-map", "0:a:0?",
+                    "-c:v", "libx264", "-preset", "veryfast",
+                    "-b:v", str(video_bps), "-maxrate", str(video_bps),
+                    "-bufsize", str(video_bps * 2),
+                    "-c:a", "aac", "-b:a", str(audio_bps),
+                    "-movflags", "+faststart", str(compressed_path),
+                ]
+                subprocess.run(command, check=True, capture_output=True, timeout=900)
+                if compressed_path.stat().st_size <= max_media_bytes:
+                    break
+                video_bps = max(80_000, int(video_bps * 0.78))
+            if not compressed_path.is_file() or compressed_path.stat().st_size > max_media_bytes:
+                compressed_path.unlink(missing_ok=True)
+                raise HTTPException(
+                    status_code=413,
+                    detail="Media could not be compressed below the 50 MiB limit.",
+                )
+        if not compressed_path.is_file() or compressed_path.stat().st_size > max_media_bytes:
+            compressed_path.unlink(missing_ok=True)
+            raise HTTPException(
+                status_code=413,
+                detail="Media could not be compressed below the 50 MiB limit.",
+            )
+        filepath.unlink(missing_ok=True)
+        compressed_path.replace(filepath)
+        logger.info(
+            "Compressed oversized %s to %.2f MiB (limit 50 MiB)",
+            "audio" if is_audio else "video",
+            filepath.stat().st_size / (1024 * 1024),
+        )
 
     response = models.MediaDownloadResponse(
         is_success=True,
