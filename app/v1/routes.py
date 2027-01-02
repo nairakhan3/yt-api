@@ -54,10 +54,12 @@ yt_params.pop("format", None)
 # The cookie-free clients below do not reliably use logged-in browser cookies.
 youtube_args = yt_params.setdefault("extractor_args", {}).setdefault("youtube", {})
 if loaded_config.cookiefile:
-    youtube_args["player_client"] = ["web"]
+    # Keep the cookie-compatible web client, but also collect stream formats
+    # exposed by Safari and Android VR clients. YouTube sometimes returns only
+    # thumbnail/storyboard image formats to the web client on hosted IPs.
+    youtube_args["player_client"] = ["web", "web_safari", "android_vr"]
 else:
-    # Cookie-free fallback: web_safari can expose HLS formats without a GVS
-    # PO Token, while android_vr can expose additional direct formats.
+    # Cookie-free clients can expose HLS and direct media formats.
     youtube_args["player_client"] = ["web_safari", "android_vr"]
 
 # Use the bgutil script provider to generate YouTube PO tokens without cookies.
