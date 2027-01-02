@@ -50,22 +50,20 @@ yt_params = loaded_config.ytdlp_params.copy()
 # example 720p). Playlist entries often have different available formats.
 yt_params.pop("format", None)
 
-# Use browser-compatible clients when account cookies are configured.
-# The cookie-free clients below do not reliably use logged-in browser cookies.
-youtube_args = yt_params.setdefault("extractor_args", {}).setdefault("youtube", {})
-if loaded_config.cookiefile:
-    # Use clients known to expose media formats with the bgutil PO-token provider.
-    youtube_args["player_client"] = ["mweb", "tv", "web_safari"]
-else:
-    # Keep multiple supported clients available for hosted IP extraction.
-    youtube_args["player_client"] = ["mweb", "tv", "web_safari"]
+# Let yt-dlp choose its current default clients instead of forcing legacy
+# mweb/tv/web_safari clients. Those clients can return SABR-only responses or
+# DRM-limited formats for logged-in sessions. Keep web_embedded as a fallback
+# for videos that support embedded playback.
+extractor_args = yt_params.setdefault("extractor_args", {})
+youtube_args = extractor_args.setdefault("youtube", {})
+youtube_args["player_client"] = ["default", "web_embedded"]
 
-# Use the bgutil script provider to generate YouTube PO tokens without cookies.
-# The provider script is built into the Railway image by nixpacks.toml.
-pot_script_args = yt_params.setdefault("extractor_args", {}).setdefault(
-    "youtubepot-bgutilscript", {}
-)
-pot_script_args["server_home"] = "/opt/bgutil-ytdlp-pot-provider/server"
+# Railway runs the bgutil provider as a local HTTP server (port 4416).
+# Configure the matching HTTP plugin explicitly; do not configure the
+# separate per-download script provider at the same time.
+extractor_args.pop("youtubepot-bgutilscript", None)
+pot_http_args = extractor_args.setdefault("youtubepot-bgutilhttp", {})
+pot_http_args["base_url"] = ["http://127.0.0.1:4416"]
 
 yt_params.update({
     "paths": {"home": DOWNLOAD_DIR.as_posix(), "temp": TEMP_DIR.as_posix()}
