@@ -29,8 +29,10 @@ from yt_dlp_bonus.utils import get_size_string
 import app.v1.models as models
 from app.config import DOWNLOAD_DIR, TEMP_DIR, loaded_config
 from app.models import CustomWebsocketResponse
+from app.exceptions import InvalidVideoUrl
 from app.utils import (
     get_absolute_link_to_static_file,
+    get_video_id,
     logger,
     router_exception_handler,
     sanitize_filename,
@@ -151,7 +153,21 @@ def search_videos(
     - Search videos matching the query and return whole results at once.
     - Serves from cache similar `99` subsequent queries.
     """
-    videos_found = search_videos_by_key(query=q, limit=limit)
+    query = " ".join(q.split())
+    try:
+        video_id = get_video_id(query)
+    except InvalidVideoUrl:
+        videos_found = search_videos_by_key(query=query, limit=limit)
+    else:
+        extracted_info = get_extracted_info(yt=yt, url=video_id)
+        videos_found = [
+            {
+                "id": extracted_info.id,
+                "title": extracted_info.title,
+                "duration": extracted_info.duration_string,
+            }
+        ]
+
     if not videos_found:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
