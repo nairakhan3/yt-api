@@ -54,7 +54,7 @@ yt_params.pop("format", None)
 # The cookie-free clients below do not reliably use logged-in browser cookies.
 youtube_args = yt_params.setdefault("extractor_args", {}).setdefault("youtube", {})
 if loaded_config.cookiefile:
-    youtube_args["player_client"] = ["web", "default"]
+    youtube_args["player_client"] = ["web"]
 else:
     # Cookie-free fallback: web_safari can expose HLS formats without a GVS
     # PO Token, while android_vr can expose additional direct formats.
