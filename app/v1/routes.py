@@ -49,6 +49,14 @@ yt_params = loaded_config.ytdlp_params.copy()
 # Metadata extraction must not inherit a single fixed format selector (for
 # example 720p). Playlist entries often have different available formats.
 yt_params.pop("format", None)
+
+# Cookie-free YouTube client fallback: web_safari exposes HLS formats that
+# currently do not require a GVS PO Token, while android_vr can expose
+# additional direct formats without account cookies. Availability varies
+# by video and YouTube may still block datacenter IPs.
+youtube_args = yt_params.setdefault("extractor_args", {}).setdefault("youtube", {})
+youtube_args["player_client"] = ["web_safari", "android_vr"]
+
 yt_params.update({
     "paths": {"home": DOWNLOAD_DIR.as_posix(), "temp": TEMP_DIR.as_posix()}
 })
