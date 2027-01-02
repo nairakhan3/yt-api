@@ -3,7 +3,28 @@
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, select
 from yt_dlp_bonus import YoutubeDLBonus
-from yt_dlp_bonus.models import ExtractedInfo
+from yt_dlp_bonus.models import (
+    ExtractedInfo,
+    ExtractedInfoFormat,
+    ExtractedInfoRequestedFormats,
+)
+
+
+def _allow_missing_vcodec() -> None:
+    """Accept YouTube format records that omit the optional vcodec field.
+
+    yt-dlp can return partial/manifest format entries without vcodec. The
+    yt-dlp-bonus model currently declares this field as required, which makes
+    the entire metadata extraction fail before format selection can run.
+    """
+    for model in (ExtractedInfoFormat, ExtractedInfoRequestedFormats):
+        field = model.model_fields["vcodec"]
+        field.annotation = str | None
+        field.default = None
+        model.model_rebuild(force=True)
+
+
+_allow_missing_vcodec()
 
 from app.db import VideoInfo, engine
 from app.utils import get_video_id, utc_now
