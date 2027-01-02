@@ -21,7 +21,10 @@ def _extract_and_model(yt: YoutubeDLBonus, url: str) -> ExtractedInfo:
         formats = data.get(key) or []
         for media_format in formats:
             if isinstance(media_format, dict):
-                media_format.setdefault("vcodec", None)
+                # yt-dlp may explicitly return null (not only omit the key).
+                # yt-dlp-bonus models vcodec as a required string.
+                if not isinstance(media_format.get("vcodec"), str):
+                    media_format["vcodec"] = "unknown"
     return yt.model_extracted_info(data)
 
 
